@@ -126,11 +126,11 @@ export function Experience() {
           <MotionSection>
             <SectionLabel>Leadership</SectionLabel>
             <h2 className="chrome-text-static mt-5 font-display text-3xl italic leading-snug sm:text-4xl">
-              Campus Leadership With Deliverables
+              Campus Roles
             </h2>
             <p className="mt-3 max-w-2xl text-sm text-white/50">
-              Organizations where I own the analysis, the narrative, and
-              stakeholder-ready deliverables.
+              Organizations where I own the analysis and whatever gets handed to
+              the client at the end of it.
             </p>
           </MotionSection>
           <Timeline items={leadership} />

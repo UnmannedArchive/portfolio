@@ -9,15 +9,15 @@ export const educationPrograms: {
 }[] = [
   {
     school: "University of Southern California",
-    college: "Marshall School of Business",
+    college: "Iovine and Young Academy · Marshall School of Business",
     location: "Los Angeles, California",
     degree:
-      "B.S. in Business Administration, AI minor; M.S. in Finance (PDP)",
+      "M.S. Integrated Design, Business and Technology; B.S. Business Administration",
     detail:
-      "Progressive degree program — AI minor alongside graduate finance coursework.",
-    end: "Expected graduation: December 2027",
+      "Progressive degree program: the IYA master's runs alongside the Marshall undergrad.",
+    end: "Expected graduation: May 2027",
     gpa: {
-      value: "3.7",
+      value: "3.6",
       scale: "4.00",
       note: "Cumulative GPA.",
     },
@@ -58,16 +58,16 @@ export const awards: Award[] = [
     issuer: "USC LavaLab",
     year: "—",
     detail:
-      "Top product among USC’s flagship student incubator cohorts — presented Lattice live to judges and 200+ attendees, reflecting the strongest venture narrative and in-room prototype traction.",
+      "Best Product across the LavaLab cohort, for Lattice. Pitched to a panel of VC judges and about 200 attendees; also took Judges’ Choice.",
     logo: "/images/orgs/lavalab.png",
     prizeLabel: "$1,000 awarded",
   },
   {
-    title: "USC Merit & Dean Scholar (3×)",
+    title: "USC Merit Scholar & Dean’s List (6×)",
     issuer: "University of Southern California",
     year: "—",
     detail:
-      "Renewed merit-based and Dean’s scholarship support — typically reflects sustained academic performance and contribution within Marshall.",
+      "Merit scholarship plus Dean’s List in six semesters at USC.",
   },
   {
     title: "USC Transfer Merit Scholar",
@@ -112,11 +112,11 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     period: "May 2025 – August 2025",
-    role: "Wealth Management Intern",
+    role: "Capital Markets Intern",
     org: "Mariner",
     location: "New York, New York",
     summaryPlain:
-      "I spent the summer on a wealth team overseeing billions in client assets—helping advisors explain portfolios, tax trade-offs, and new opportunities to real clients, not just classroom cases.",
+      "A summer on a wealth team managing billions in client assets. Most of my work was research and portfolio mechanics: screening holdings, running the tax-loss and rebalancing math, and writing it up so an advisor could take it to a client.",
     bullets: [
       "Conducted multi-asset research across equities and fixed income using Bloomberg Terminal and Morningstar Direct, deploying GPT and VLM-based tooling for quantitative screening and risk-factor decomposition across 100+ portfolios, contributing to allocation strategies that realized $500K+ in capital gains.",
       "Collaborated with the investment team to engineer tax-loss harvesting and rebalancing workflows across $3B+ AUM, optimizing after-tax risk-adjusted returns through data-driven portfolio construction and compliance-aware execution.",
@@ -128,9 +128,9 @@ export const experience: ExperienceItem[] = [
     org: "Lattice",
     location: "Los Angeles, California",
     summaryPlain:
-      "I’m building Lattice with classmates and partners: an AI layer on top of pharma patent and compound data so R&D teams move faster from idea → IP. I split time between pitching, modeling the business, and shipping models.",
+      "Lattice puts an AI layer on top of pharmaceutical patent and compound data so R&D teams can get from an idea to a defensible IP position faster. I split my time between the pitch, the business model, and the models themselves.",
     bullets: [
-      "Co-founded Lattice, an AI-powered pharmaceutical patent analytics platform targeting a $14B IP intelligence market; led go-to-market strategy, financial modeling, and capital allocation as co-founder while pitching to VC judges and 200+ attendees, securing a $200K valuation from Dorm Room Fund.",
+      "Co-founded Lattice, an AI-powered pharmaceutical patent analytics platform targeting a $14B IP intelligence market; led go-to-market strategy, financial modeling, and capital allocation as co-founder while pitching to VC judges and 200+ attendees, and took multiple rounds of interviews with Dorm Room Fund. Applied to Y Combinator F26.",
       "Deployed LSTM and VLM architectures to embed ~3M chemical compounds as vectors for similarity search and generative chemistry; secured four biopharmaceutical design partners through enterprise outreach and built unit economics and revenue models to validate commercial viability.",
     ],
   },
@@ -140,7 +140,7 @@ export const experience: ExperienceItem[] = [
     org: "USC Marshall Behavioral Lab",
     location: "Los Angeles, California",
     summaryPlain:
-      "I help professors and Ph.D. students go from messy experiment data to publishable insights—and I experiment with how LLMs can speed up the coding of survey responses without losing rigor.",
+      "I take raw experiment data from professors and Ph.D. students and get it to the point where it can be written up. Lately that also means testing how far an LLM can be trusted to code survey responses before the accuracy drops off.",
     bullets: [
       "Cleaned, transformed, and analyzed large-scale datasets (N > 1,000) using R, Python, and SPSS — multivariate regression, ANOVA, and predictive modeling for behavioral patterns — while evaluating LLM outputs on multi-turn reasoning tasks for RLHF to improve model accuracy on quantitative and finance-adjacent problems.",
       "Engineered a custom GPT-based LLM parser to automate extraction, variable classification, and summary generation, cutting manual analysis by 3+ hours on datasets exceeding 1,000 observations.",
@@ -152,7 +152,7 @@ export const experience: ExperienceItem[] = [
     org: "Chaffey College",
     location: "Rancho Cucamonga, California",
     summaryPlain:
-      "I supported the Dean's office and ran the technical backbone for campus-wide events — logistics, A/V, and IT across the Health and Sciences campus.",
+      "I supported the Dean's office and ran logistics, A/V, and IT for campus-wide events at the Health and Sciences campus.",
     bullets: [
       "Provided the Dean of Chaffey College and administration support by carrying out administrative duties.",
       "Oversaw logistical and technical aspects of school-wide events, coordinating activities for over 2,000 attendees on a monthly basis.",
@@ -168,31 +168,31 @@ export const leadership: ExperienceItem[] = [
     org: "LavaLab USC",
     location: "Los Angeles, California",
     summaryPlain:
-      "LavaLab is where Lattice graduated from idea to demo nights—think weekly builds, sharp critiques, and a room full of people who’ve raised real funding before.",
+      "LavaLab is where Lattice went from an idea to something we could demo. Weekly builds, a lot of blunt feedback, and a room of people who have raised real money before.",
     bullets: [
       "Accepted into LavaLab, USC’s product incubator (28 students per semester), whose alumni have raised significant VC funding; led cross-functional teams through a YC-style curriculum to build and pitch AI ventures to top firms.",
-      "Architected full-stack AI infrastructure for Lattice — LLM/VLM training, vector embeddings for ~3M chemical compounds, and REST APIs — earning LavaLab Best Product and Judges’ Choice Awards.",
+      "Pitched Lattice’s full-stack AI infrastructure, including LLM/VLM model training, and the business model to a panel of venture capital firms and 200+ attendees, earning both LavaLab Best Product and Judges’ Choice.",
     ],
   },
   {
     period: "January 2024 – Present",
-    role: "Senior Advisor & Consultant",
+    role: "Co-President & Consultant",
     org: "180 Degrees Consulting at USC",
     location: "Los Angeles, California",
     summaryPlain:
-      "180 is hyper-selective consulting for nonprofits—I lead work that feels like mini–due diligence: find the best use of scarce capital, document it, and present to clients who matter.",
+      "180 does pro-bono consulting for nonprofits. The work is mostly figuring out where a small organization’s limited money should actually go, and being able to defend the answer to the person who has to spend it.",
     bullets: [
-      "Selected into 180 Degrees Consulting (~sub-3% acceptance); used AI-powered research and quantitative screening to evaluate investment-grade funding opportunities, synthesizing financial, demographic, and mission-alignment signals via LLM-assisted analysis for capital allocation.",
+      "Selected into 180 Degrees Consulting (sub-3% acceptance rate); conducted informational interviews with presidents and CEOs of nonprofit organizations to build evidence-based strategy recommendations for smaller nonprofit clients.",
       "Built an AI-driven grant scoring model for the National Health Foundation — NLP classification across 20+ national funding sources to rank opportunities by expected value and strategic fit, mirroring buyside research and portfolio construction workflows.",
     ],
   },
   {
     period: "August 2023 – Present",
-    role: "Portfolio Analyst",
+    role: "Head of Outreach & Analyst",
     org: "BlackGen Capital USC",
     location: "Los Angeles, California",
     summaryPlain:
-      "BlackGen is where I turned weekend quant projects into committee-ready memos—building models I’d actually trust with (play) money on the line.",
+      "BlackGen is a student-run fund, so every recommendation has to survive an investment committee. It is the first place my quant side projects had to hold up to someone else’s questions.",
     bullets: [
       "Engineered a proprietary Python quantitative trading system with ensemble ML (gradient boosting and LSTM) and NLP sentiment on earnings calls and news to generate alpha signals across equities and fixed income.",
       "Conducted cross-sector equity research (technology and healthcare) with DCF and comparable-company models in Python and Excel; applied factor-based portfolio construction and mean-variance optimization for recommendations to BlackGen’s investment committee.",
@@ -204,7 +204,7 @@ export const leadership: ExperienceItem[] = [
     org: "African Diaspora Social Society (D Society)",
     location: "Los Angeles, California",
     summaryPlain:
-      "I help run D Society's fundraising and event operations — raising five figures each semester and producing campus events that regularly draw 250+ attendees.",
+      "I run fundraising and event operations for D Society: five figures raised each semester, and campus events that usually draw 250 or more people.",
     bullets: [
       "Lead campaigns to raise a minimum of $25,000 per semester and secure 3+ new sponsorships or partnerships to support the society's activities and growth.",
       "Oversee the organization of 5+ major events annually, coordinating logistics, marketing, and partnerships to ensure high-quality experiences with 250+ attendees per event.",
@@ -216,7 +216,7 @@ export const leadership: ExperienceItem[] = [
     org: "Student For Students (SFS)",
     location: "Rancho Cucamonga, California",
     summaryPlain:
-      "I started SFS at Chaffey College to give students the peer support I wished I had — free tutoring, Zoom study groups, and a growth-mindset community that's now helped 40+ students ages 18–41.",
+      "I started SFS at Chaffey because the tutoring I wanted did not exist. Free Zoom study groups, run by students, which ended up serving 40+ people ranging from 18 to 41 years old.",
     bullets: [
       "Founded one of Chaffey College's most prominent youth organizations, establishing a nonprofit tutoring program on campus that facilitated academic success and fostered a growth mindset among fellow students.",
       "Provided free tutoring through Zoom study groups, creating personal relationships with classmates and achieving highly successful academic outcomes.",
@@ -295,6 +295,17 @@ export const skillProficiency: {
   { name: "R", level: "proficient" },
   { name: "Excel / Financial Modeling", level: "day-to-day" },
 ];
+
+export const certifications: { name: string; issuer: string; year?: string }[] =
+  [
+    {
+      name: "Forward Program",
+      issuer: "McKinsey & Company",
+      year: "2026",
+    },
+    { name: "eMoney", issuer: "eMoney Advisor" },
+    { name: "Social Media Marketing", issuer: "HubSpot" },
+  ];
 
 export const organizations = [
   "LavaLab",

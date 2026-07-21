@@ -24,8 +24,8 @@ export function Education() {
             Degrees, GPA, Honors, Coursework
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/50">
-            USC Marshall — dual-degree path, GPA, awards, and selected
-            coursework for recruiters.
+            The dual-degree path at USC, plus GPA, awards, and the coursework
+            that&apos;s actually relevant.
           </p>
         </MotionSection>
 
@@ -146,7 +146,7 @@ export function Education() {
 
         <MotionSection delay={0.12} className="mt-10">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-white/35">
-            Coursework That Backs The Work
+            Relevant Coursework
           </p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {relevantCoursework.map((c) => (

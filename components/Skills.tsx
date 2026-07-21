@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import {
+  certifications,
   humanLanguages,
   interests,
   organizations,
@@ -108,11 +109,11 @@ export function Skills() {
         <MotionSection>
           <SectionLabel>Skills</SectionLabel>
           <h2 className="chrome-text-static mt-5 font-display text-3xl italic leading-snug sm:text-4xl">
-            Stack, Depth, And Curiosity
+            Tools And How Often I Use Them
           </h2>
           <p className="mt-3 max-w-2xl text-sm text-white/50">
-            Grouped by how I actually use them — not every tool is equally
-            central.
+            Grouped by how much I actually reach for them. Not everything here
+            is equally central.
           </p>
         </MotionSection>
 
@@ -147,9 +148,23 @@ export function Skills() {
           )}
         </div>
 
+        <MotionSection delay={0.07} className="mt-10">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
+            Certifications
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {certifications.map((c) => (
+              <Pill key={c.name + c.issuer}>
+                {c.name} · {c.issuer}
+                {c.year ? ` (${c.year})` : ""}
+              </Pill>
+            ))}
+          </div>
+        </MotionSection>
+
         <MotionSection delay={0.08} className="mt-10">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
-            Where I Show Up
+            Organizations
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {organizations.map((t) => (
@@ -171,7 +186,7 @@ export function Skills() {
 
         <MotionSection delay={0.12} className="mt-10">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
-            Off The Clock
+            Outside Work
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {interests.map((item) =>

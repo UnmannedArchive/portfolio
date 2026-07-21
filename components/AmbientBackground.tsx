@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 export function AmbientBackground() {
@@ -22,17 +20,21 @@ export function AmbientBackground() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/60" />
       </div>
 
-      {/* Chrome ambient orbs */}
-      <div className="aurora-orb absolute -left-[20%] -top-[10%] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.04)_0%,transparent_70%)] blur-[100px]" />
-      <div className="aurora-orb-2 absolute -right-[15%] top-[20%] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.03)_0%,transparent_70%)] blur-[120px]" />
-      <div className="aurora-orb-3 absolute -bottom-[20%] left-[30%] h-[50vh] w-[50vh] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.025)_0%,transparent_70%)] blur-[100px]" />
+      {/* Chrome ambient orbs. Blur radii are deliberately modest (was 100–120px):
+          the gradients already fade to transparent, so the filter was only
+          smoothing banding — and blurring a 70vh surface is the most expensive
+          thing on the page. */}
+      <div className="aurora-orb absolute -left-[20%] -top-[10%] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.05)_0%,transparent_72%)] blur-[40px]" />
+      <div className="aurora-orb-2 absolute -right-[15%] top-[20%] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.04)_0%,transparent_72%)] blur-[40px]" />
+      <div className="aurora-orb-3 absolute -bottom-[20%] left-[30%] h-[50vh] w-[50vh] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.03)_0%,transparent_72%)] blur-[40px]" />
 
       {/* Subtle grid overlay */}
       <div className="grid-overlay absolute inset-0 opacity-30" />
 
-      {/* Noise texture */}
+      {/* Noise texture. Lower opacity than before to compensate for dropping
+          mix-blend-mode, which used to keep it from greying out the black. */}
       <div
-        className="noise-overlay absolute inset-0 opacity-[0.12]"
+        className="noise-overlay absolute inset-0 opacity-[0.05]"
         aria-hidden
       />
 

@@ -35,7 +35,9 @@ export function Navigation() {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed left-0 right-0 top-0 z-50 border-b border-white/[0.04] bg-black/60 backdrop-blur-2xl"
+      // A fixed header re-samples its backdrop on every scroll frame, so the
+      // blur radius is kept small and the fill does more of the work.
+      className="fixed left-0 right-0 top-0 z-50 border-b border-white/[0.04] bg-black/75 backdrop-blur-md"
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
         <a
@@ -97,7 +99,7 @@ export function Navigation() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-white/[0.04] bg-black/95 backdrop-blur-2xl md:hidden"
+            className="overflow-hidden border-t border-white/[0.04] bg-black/95 md:hidden"
           >
             <ul className="flex flex-col gap-0.5 px-4 py-4">
               {links.map((l, i) => (

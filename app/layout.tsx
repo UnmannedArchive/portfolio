@@ -23,11 +23,11 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Joseph Solomon",
   description:
-    "USC Marshall (B.S., AI minor; M.S. in Finance (PDP)). Co-founder of Lattice; roles at Mariner, Marshall Behavioral Lab, BlackGen, and 180 Degrees Consulting.",
+    "USC Iovine and Young Academy (M.S. Integrated Design, Business and Technology) and Marshall (B.S. Business Administration). Co-founder of Lattice; roles at Mariner, Marshall Behavioral Lab, BlackGen, and 180 Degrees Consulting.",
   openGraph: {
     title: "Joseph Solomon",
     description:
-      "Work across Lattice, Mariner, and Marshall Behavioral Lab — AI, finance, and product.",
+      "Work across Lattice, Mariner, and Marshall Behavioral Lab: AI, finance, and product.",
   },
 };
 

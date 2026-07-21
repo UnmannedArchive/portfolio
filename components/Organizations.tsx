@@ -29,8 +29,8 @@ export function Organizations() {
             Campus &amp; National Communities
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/50">
-            Groups where I&apos;ve built products, consulted for impact, and
-            leveled up on markets—each card opens the organization&apos;s site.
+            The groups I build, consult, and invest with. Each card links to the
+            organization&apos;s own site.
           </p>
         </MotionSection>
 

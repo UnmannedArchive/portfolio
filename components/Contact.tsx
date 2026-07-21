@@ -21,7 +21,7 @@ export function Contact() {
             Say Hello
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/50">
-            Internships, collaborations, or introductions related to Lattice,
+            Collaborations, introductions, or conversations related to Lattice,
             Mariner, Marshall Behavioral Lab, BlackGen, and 180 Degrees
             Consulting.
           </p>
@@ -29,21 +29,17 @@ export function Contact() {
 
         <MotionSection delay={0.05} className="glass-card mt-8 rounded-lg p-6">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
-            What I&apos;m Optimizing For
+            What I&apos;m Looking For
           </p>
           <p className="mt-3 text-sm leading-relaxed text-white/50">
-            I&apos;m actively interested in{" "}
+            Mostly{" "}
             <strong className="font-medium text-white/80">
-              2026 internships and new-grad roles
+              co-founder and advisor
             </strong>{" "}
-            spanning investing, product, and data/ML at the boundary of finance
-            — and in{" "}
-            <strong className="font-medium text-white/80">
-              co-founder / advisor
-            </strong>{" "}
-            conversations where Lattice&apos;s wedge is a fit. Also open to
-            selective research and volunteer consulting through USC Marshall
-            student organizations.
+            conversations with people who know the pharma IP space, plus
+            collaborations across investing, product, and data/ML work that
+            touches finance. Still open to research and volunteer consulting
+            through USC student organizations.
           </p>
         </MotionSection>
 
@@ -91,7 +87,7 @@ export function Contact() {
             transition={{ type: "spring", stiffness: 400, damping: 28 }}
             className="group relative flex flex-col justify-center overflow-hidden rounded-lg p-[1px] bg-gradient-to-br from-white/20 via-white/5 to-transparent lg:col-span-2"
           >
-            <div className="flex flex-1 flex-col justify-center rounded-lg bg-black/90 px-6 py-5 backdrop-blur-md">
+            <div className="flex flex-1 flex-col justify-center rounded-lg bg-black/90 px-6 py-5">
               <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
                 Email
               </span>

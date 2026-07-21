@@ -17,7 +17,7 @@ export function About() {
             <MotionSection>
               <SectionLabel>About</SectionLabel>
               <h2 className="chrome-text-static mt-5 font-display text-3xl italic leading-snug sm:text-4xl md:text-[2.5rem]">
-                When The Math Has To Hold And The Story Has To Land.
+                Business, Design, And The Models Underneath.
               </h2>
             </MotionSection>
 
@@ -26,18 +26,19 @@ export function About() {
               className="mt-8 space-y-5 text-base leading-[1.85] text-white/50"
             >
               <p className="max-w-3xl">
-                I&apos;m happiest when I&apos;m translating between worlds—code
-                and capital, models and clients, messy data and a slide someone
-                will actually trust. At USC I&apos;m stacking a B.S. with an AI
-                minor and an M.S. Finance PDP because I want both the engineering
-                vocabulary and the balance-sheet intuition.
+                Most of the work I take on sits between two rooms: the one where
+                a model gets built and the one where someone has to decide what
+                to do about it. At USC that meant pairing a B.S. in Business
+                Administration at Marshall with an M.S. at the Iovine and Young
+                Academy, which is a design and technology program. I wanted the
+                engineering vocabulary without giving up the business side.
               </p>
               <p className="max-w-3xl">
-                Lattice is the bet I&apos;m most proud of: helping R&amp;D teams
-                move faster on patents and compounds. Outside of that
-                you&apos;ll find me on the Mariner desk, in the Marshall
-                Behavioral Lab poking at LLMs, or at BlackGen stress-testing
-                signals until they deserve a committee&apos;s time.
+                Lattice is the project I care most about right now: helping R&amp;D
+                teams move faster on patents and compounds. The rest of my time
+                goes to the Marshall Behavioral Lab, where I test what LLMs can
+                and cannot be trusted with on research data, and BlackGen, where
+                a signal has to survive an investment committee before it counts.
               </p>
             </MotionSection>
           </div>
@@ -48,10 +49,10 @@ export function About() {
           >
             <div className="flex aspect-square w-full max-w-[220px] items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.02] lg:max-w-none">
               <Image
-                src="/images/headshot.png"
+                src="/images/headshot.jpg"
                 alt="Joseph Solomon"
-                width={400}
-                height={400}
+                width={800}
+                height={800}
                 className="h-full w-full object-cover"
               />
             </div>

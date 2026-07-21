@@ -95,10 +95,11 @@ export function Hero() {
           <strong className="font-medium text-white/80">Los Angeles</strong> and{" "}
           <strong className="font-medium text-white/80">New York City</strong>.
           Co-founder of{" "}
-          <strong className="font-medium text-white/80">Lattice</strong> — building
-          pharma IP analytics. USC Merit Scholar. Marshall School of Business
-          (B.S. + M.S. Finance). Shipping quant systems, LLM pipelines, and
-          research that moves capital.
+          <strong className="font-medium text-white/80">Lattice</strong>, an AI
+          patent analytics platform for pharma. At USC I&apos;m finishing a B.S.
+          in Business Administration at Marshall and an M.S. in Integrated
+          Design, Business and Technology at the Iovine and Young Academy. I
+          work on quant systems, LLM pipelines, and applied research.
         </motion.p>
 
         {/* CTAs */}
@@ -113,7 +114,7 @@ export function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 500, damping: 24 }}
-            className="group relative inline-flex items-center justify-center overflow-hidden rounded-sm border border-white/20 bg-white/[0.05] px-8 py-3.5 text-sm font-semibold tracking-wide text-white backdrop-blur-sm transition-all hover:border-white/40 hover:bg-white/[0.1] hover:shadow-[0_0_50px_-10px_rgba(255,255,255,0.2)]"
+            className="group relative inline-flex items-center justify-center overflow-hidden rounded-sm border border-white/20 bg-white/[0.05] px-8 py-3.5 text-sm font-semibold tracking-wide text-white transition-all hover:border-white/40 hover:bg-white/[0.1] hover:shadow-[0_0_50px_-10px_rgba(255,255,255,0.2)]"
           >
             <span className="relative z-10">See The Work</span>
             <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
@@ -123,7 +124,7 @@ export function Hero() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 500, damping: 24 }}
-            className="inline-flex items-center justify-center rounded-sm border border-white/10 px-8 py-3.5 text-sm font-semibold tracking-wide text-white/70 backdrop-blur-sm transition-all duration-400 hover:border-white/25 hover:text-white hover:shadow-[0_0_30px_-8px_rgba(255,255,255,0.1)]"
+            className="inline-flex items-center justify-center rounded-sm border border-white/10 px-8 py-3.5 text-sm font-semibold tracking-wide text-white/70 transition-all duration-400 hover:border-white/25 hover:text-white hover:shadow-[0_0_30px_-8px_rgba(255,255,255,0.1)]"
           >
             Get In Touch
           </motion.a>
@@ -142,7 +143,7 @@ export function Hero() {
           <StatBlock value="5+" label="Ventures" delay={0.65} />
           <StatBlock value="2" label="Degrees" delay={0.72} />
           <StatBlock value="1st" label="LavaLab Best Product" delay={0.79} />
-          <StatBlock value="$4B+" label="AUM Supported" delay={0.86} />
+          <StatBlock value="$3B+" label="AUM Supported" delay={0.86} />
           <div className="hidden flex-1 items-center gap-3 sm:flex">
             <div className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/20">
