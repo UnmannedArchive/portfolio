@@ -6,7 +6,6 @@ import Link from "next/link";
 import { projects } from "@/lib/portfolio-data";
 import {
   isMbrlLogo,
-  isOrgImagePath,
   mbrlLogoImageClass,
   mbrlLogoTileClass,
 } from "@/lib/org-logos";

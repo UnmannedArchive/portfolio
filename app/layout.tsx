@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const sans = Inter({
@@ -21,10 +22,17 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Joseph Solomon",
   description:
     "USC Iovine and Young Academy (M.S. Integrated Design, Business and Technology) and Marshall (B.S. Business Administration). Co-founder of Lattice; roles at Mariner, Marshall Behavioral Lab, BlackGen, and 180 Degrees Consulting.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Joseph Solomon",
     title: "Joseph Solomon",
     description:
       "Work across Lattice, Mariner, and Marshall Behavioral Lab: AI, finance, and product.",
