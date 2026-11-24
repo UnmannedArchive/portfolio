@@ -22,12 +22,12 @@ export function Projects() {
       <div className="mx-auto max-w-6xl">
         <MotionSection>
           <SectionLabel>Projects</SectionLabel>
-          <h2 className="chrome-text-static mt-5 font-display text-3xl italic leading-snug sm:text-4xl">
-            Case Studies: Problem, Stack, Outcome
+          <h2 className="mt-5 font-display text-3xl leading-snug sm:text-4xl">
+            Selected projects
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/50">
-            Each card opens a short case write-up — the problem, the stack, and
-            what came out of it.
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-600">
+            Each project links to a short write-up: the problem, my role, the
+            tools, and the result.
           </p>
         </MotionSection>
 
@@ -41,7 +41,7 @@ export function Projects() {
                 className="h-full"
               >
                 <motion.div
-                  whileHover={{ y: -6 }}
+                  
                   transition={{ type: "spring", stiffness: 320, damping: 24 }}
                   className="glass-card group relative h-full overflow-hidden rounded-lg"
                 >
@@ -49,7 +49,7 @@ export function Projects() {
                     href={`/projects/${p.slug}`}
                     className="flex h-full flex-col"
                   >
-                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.06] bg-chrome-deep">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-black/[0.08] bg-[#dfe3e8]">
                       {mbrlThumb ? (
                         <div className="absolute inset-0 flex items-center justify-center p-6 sm:p-10">
                           <div
@@ -77,23 +77,23 @@ export function Projects() {
                       )}
                     </div>
                     <article className="flex flex-1 flex-col p-5">
-                      <h3 className="text-xl font-semibold tracking-wide text-white">
+                      <h3 className="text-xl font-semibold tracking-wide text-neutral-900">
                         {p.title}
                       </h3>
-                      <p className="mt-3 flex-1 text-sm leading-relaxed text-white/50">
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-600">
                         {p.description}
                       </p>
                       <div className="mt-4 flex flex-wrap gap-2">
                         {p.tags.map((t) => (
                           <span
                             key={t}
-                            className="border border-white/[0.08] bg-white/[0.02] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/40"
+                            className="border border-black/[0.08] bg-black/[0.03] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-neutral-500"
                           >
                             {t}
                           </span>
                         ))}
                       </div>
-                      <span className="mt-5 inline-flex text-sm font-semibold text-white/50 transition group-hover:text-white">
+                      <span className="mt-5 inline-flex text-sm font-semibold text-neutral-600 transition group-hover:text-neutral-900">
                         Case study →
                       </span>
                     </article>

@@ -16,14 +16,14 @@ export function About() {
           <div>
             <MotionSection>
               <SectionLabel>About</SectionLabel>
-              <h2 className="chrome-text-static mt-5 font-display text-3xl italic leading-snug sm:text-4xl md:text-[2.5rem]">
-                Business, Design, And The Models Underneath.
+              <h2 className="mt-5 font-display text-3xl leading-snug sm:text-4xl md:text-[2.5rem]">
+                Business, design and technology
               </h2>
             </MotionSection>
 
             <MotionSection
               delay={0.08}
-              className="mt-8 space-y-5 text-base leading-[1.85] text-white/50"
+              className="mt-8 space-y-5 text-base leading-[1.85] text-neutral-600"
             >
               <p className="max-w-3xl">
                 Most of the work I take on sits between two rooms: the one where
@@ -47,7 +47,7 @@ export function About() {
             delay={0.06}
             className="mx-auto w-full max-w-[220px] lg:mx-0 lg:max-w-none"
           >
-            <div className="flex aspect-square w-full max-w-[220px] items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.02] lg:max-w-none">
+            <div className="flex aspect-square w-full max-w-[220px] items-center justify-center overflow-hidden rounded-xl border border-black/[0.08] bg-black/[0.03] lg:max-w-none">
               <Image
                 src="/images/headshot.jpg"
                 alt="Joseph Solomon"

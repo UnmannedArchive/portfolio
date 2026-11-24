@@ -20,10 +20,10 @@ export function Education() {
       <div className="mx-auto max-w-6xl">
         <MotionSection>
           <SectionLabel>Education</SectionLabel>
-          <h2 className="chrome-text-static mt-5 font-display text-3xl italic leading-snug sm:text-4xl">
-            Degrees, GPA, Honors, Coursework
+          <h2 className="mt-5 font-display text-3xl leading-snug sm:text-4xl">
+            Degrees and honors
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/50">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-600">
             The dual-degree path at USC, plus GPA, awards, and the coursework
             that&apos;s actually relevant.
           </p>
@@ -37,42 +37,42 @@ export function Education() {
                 className="glass-card rounded-lg p-6"
               >
                 {prog.college ? (
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
                     {prog.college}
                   </p>
                 ) : null}
-                <h3 className="mt-3 text-xl font-semibold tracking-wide text-white">
+                <h3 className="mt-3 text-xl font-semibold tracking-wide text-neutral-900">
                   {prog.school}
                 </h3>
-                <p className="mt-1 text-xs text-white/40">{prog.location}</p>
-                <p className="mt-3 text-sm font-medium text-white/70">
+                <p className="mt-1 text-xs text-neutral-500">{prog.location}</p>
+                <p className="mt-3 text-sm font-medium text-neutral-700">
                   {prog.degree}
                 </p>
                 {prog.detail ? (
-                  <p className="mt-2 text-sm text-white/50">
+                  <p className="mt-2 text-sm text-neutral-600">
                     {prog.detail}
                   </p>
                 ) : null}
                 {prog.end ? (
-                  <p className="mt-2 font-mono text-xs uppercase tracking-wider text-white/40">
+                  <p className="mt-2 font-mono text-xs uppercase tracking-wider text-neutral-500">
                     {prog.end}
                   </p>
                 ) : null}
 
                 {prog.gpa ? (
-                  <div className="mt-8 border-t border-white/[0.06] pt-8">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
+                  <div className="mt-8 border-t border-black/[0.08] pt-8">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
                       Grade Point Average
                     </p>
                     <p className="mt-3 flex items-baseline gap-2">
-                      <span className="text-4xl font-semibold tabular-nums tracking-tight text-white sm:text-5xl">
+                      <span className="text-4xl font-semibold tabular-nums tracking-tight text-neutral-900 sm:text-5xl">
                         {prog.gpa.value}
                       </span>
-                      <span className="text-lg font-medium text-white/40">
+                      <span className="text-lg font-medium text-neutral-500">
                         / {prog.gpa.scale}
                       </span>
                     </p>
-                    <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/50">
+                    <p className="mt-3 max-w-sm text-sm leading-relaxed text-neutral-600">
                       {prog.gpa.note}
                     </p>
                   </div>
@@ -83,7 +83,7 @@ export function Education() {
 
           <MotionSection delay={0.1}>
             <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-white/35">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-neutral-500">
                 Awards And Honors
               </p>
               <ul className="mt-6 space-y-5">
@@ -97,10 +97,10 @@ export function Education() {
                           logoSrc={a.logo}
                           year={a.year}
                         />
-                        <p className="mt-4 text-sm font-medium text-white/70">
+                        <p className="mt-4 text-sm font-medium text-neutral-700">
                           {a.issuer}
                         </p>
-                        <p className="mt-3 text-sm leading-relaxed text-white/50">
+                        <p className="mt-3 text-sm leading-relaxed text-neutral-600">
                           {a.detail}
                         </p>
                       </>
@@ -114,25 +114,25 @@ export function Education() {
                                 alt=""
                                 width={40}
                                 height={40}
-                                className="mt-0.5 h-10 w-10 shrink-0 rounded-md object-contain object-center ring-1 ring-white/10 bg-black/35"
+                                className="mt-0.5 h-10 w-10 shrink-0 rounded-md object-contain object-center ring-1 ring-black/10 bg-white"
                               />
                             ) : null}
                             <div className="min-w-0">
-                              <h4 className="text-base font-semibold tracking-wide text-white">
+                              <h4 className="text-base font-semibold tracking-wide text-neutral-900">
                                 {a.title}
                               </h4>
                             </div>
                           </div>
                           {a.year && a.year !== "—" ? (
-                            <time className="font-mono text-xs uppercase tracking-wider text-white/30">
+                            <time className="font-mono text-xs uppercase tracking-wider text-neutral-400">
                               {a.year}
                             </time>
                           ) : null}
                         </div>
-                        <p className="mt-1 text-sm font-medium text-white/70">
+                        <p className="mt-1 text-sm font-medium text-neutral-700">
                           {a.issuer}
                         </p>
-                        <p className="mt-3 text-sm leading-relaxed text-white/50">
+                        <p className="mt-3 text-sm leading-relaxed text-neutral-600">
                           {a.detail}
                         </p>
                       </>
@@ -145,14 +145,14 @@ export function Education() {
         </div>
 
         <MotionSection delay={0.12} className="mt-10">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-white/35">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-neutral-500">
             Relevant Coursework
           </p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {relevantCoursework.map((c) => (
               <li
                 key={c}
-                className="rounded border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-sm text-white/50 transition-colors hover:border-white/20 hover:text-white"
+                className="rounded border border-black/[0.08] bg-black/[0.03] px-3 py-1.5 text-sm text-neutral-600 transition-colors hover:border-black/15 hover:text-neutral-900"
               >
                 {c}
               </li>

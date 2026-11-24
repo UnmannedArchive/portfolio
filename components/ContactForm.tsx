@@ -21,10 +21,10 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       className="glass-card mt-8 space-y-4 rounded-lg p-6"
     >
-      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
+      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
         Write Me
       </p>
-      <p className="text-xs text-white/30">
+      <p className="text-xs text-neutral-400">
         Opens your email app with this note pre-filled — no backend required.
       </p>
       <div>
@@ -36,7 +36,7 @@ export function ContactForm() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Name"
-          className="w-full rounded border border-white/10 bg-black/80 px-4 py-2.5 text-sm text-white/70 placeholder:text-white/25 focus:border-white/30 focus:outline-none focus:ring-1 focus:ring-white/10"
+          className="w-full rounded border border-black/[0.08] bg-white px-4 py-2.5 text-sm text-neutral-700 placeholder:text-neutral-400 focus:border-black/15 focus:outline-none focus:ring-1 focus:ring-black/10"
         />
       </div>
       <div>
@@ -49,7 +49,7 @@ export function ContactForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Your email"
-          className="w-full rounded border border-white/10 bg-black/80 px-4 py-2.5 text-sm text-white/70 placeholder:text-white/25 focus:border-white/30 focus:outline-none focus:ring-1 focus:ring-white/10"
+          className="w-full rounded border border-black/[0.08] bg-white px-4 py-2.5 text-sm text-neutral-700 placeholder:text-neutral-400 focus:border-black/15 focus:outline-none focus:ring-1 focus:ring-black/10"
         />
       </div>
       <div>
@@ -62,12 +62,12 @@ export function ContactForm() {
           onChange={(e) => setMessage(e.target.value)}
           placeholder="What would you like to talk about?"
           rows={4}
-          className="w-full resize-y rounded border border-white/10 bg-black/80 px-4 py-2.5 text-sm text-white/70 placeholder:text-white/25 focus:border-white/30 focus:outline-none focus:ring-1 focus:ring-white/10"
+          className="w-full resize-y rounded border border-black/[0.08] bg-white px-4 py-2.5 text-sm text-neutral-700 placeholder:text-neutral-400 focus:border-black/15 focus:outline-none focus:ring-1 focus:ring-black/10"
         />
       </div>
       <button
         type="submit"
-        className="w-full rounded-sm border border-white/20 bg-white/[0.05] py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.1] hover:shadow-[0_0_30px_-6px_rgba(255,255,255,0.15)] sm:w-auto sm:px-8"
+        className="w-full rounded-sm border border-black/15 bg-black/[0.03] py-2.5 text-sm font-semibold text-neutral-900 transition hover:bg-black/[0.06] hover:shadow-[0_0_30px_-6px_rgba(255,255,255,0.15)] sm:w-auto sm:px-8"
       >
         Compose Email
       </button>

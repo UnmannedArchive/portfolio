@@ -1,5 +1,7 @@
 import { About } from "@/components/About";
 import { AmbientBackground } from "@/components/AmbientBackground";
+import { CaseStudies } from "@/components/CaseStudies";
+import { Coursework } from "@/components/Coursework";
 import { Contact } from "@/components/Contact";
 import { Education } from "@/components/Education";
 import { Experience } from "@/components/Experience";
@@ -21,6 +23,8 @@ export default function Home() {
         <Education />
         <Organizations />
         <Projects />
+        <Coursework />
+        <CaseStudies />
         <Experience />
         <Skills />
         <Contact />

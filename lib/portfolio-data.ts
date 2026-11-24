@@ -258,6 +258,55 @@ export const projects: ProjectCard[] = [
     tags: ["AI", "Accessibility", "JavaScript"],
     image: "/images/projects/clearread.svg",
   },
+  {
+    slug: "entering-the-forest-2",
+    title: "Entering the Forest 2",
+    description:
+      "A native mixed reality app for Mac, iPhone and Apple Vision Pro. You start in a real room, a portal opens, and you step into a bioluminescent cave you can walk through, with water you can stir and a rare butterfly from Mount Lico you can study up close. Built in Swift and RealityKit.",
+    tags: ["Swift", "RealityKit", "visionOS"],
+    image: "/coursework/forest-cave.jpg",
+  },
+];
+
+export type CaseStudy = {
+  title: string;
+  subtitle: string;
+  context: string;
+  role: string;
+  thesis: string;
+  metrics: { value: string; label: string }[];
+  covered: string[];
+  tags: string[];
+  deckUrl: string;
+  deckMeta: string;
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    title: "Electronic Arts at the Inflection",
+    subtitle: "A strategic SWOT of EA around its record $55B take-private.",
+    context:
+      "MOR 443 · The Business of Digital Hollywood — USC Marshall, Spring 2026. Four-person team: Corey Cheung, David Verba, Neeka Sedigh, and me.",
+    role:
+      "One of four analysts on the brief. We worked from EA's FY25 10-K and press coverage to pressure-test whether the PIF buyout is a chance to diversify — or a debt load that forces EA back onto its safest franchises.",
+    thesis:
+      "EA's $7.4B scale and iconic franchises are offset by real fragility: brand distrust, portfolio concentration, and sports IP it doesn't own. The $55B take-private adds international upside and a $20B debt burden, and the whole thesis turns on whether leadership treats privatization as long-term portfolio development or short-term cost-cutting.",
+    metrics: [
+      { value: "$7.4B", label: "FY25 net bookings" },
+      { value: "$55B", label: "PIF take-private" },
+      { value: "$20B", label: "buyout debt" },
+      { value: "73%", label: "live-service revenue" },
+    ],
+    covered: [
+      "Full SWOT — four strengths, four weaknesses, five opportunities, six threats.",
+      "The PIF / Silver Lake / Affinity buyout and its $20B debt overhang.",
+      "Revenue composition: why 73% of bookings are earned after the box ships.",
+      "Five post-buyout priorities — brand rehab, diversification, mobile monetization, disciplined AI, and FC retention depth.",
+    ],
+    tags: ["Strategy", "SWOT", "Media & Gaming", "Financial Analysis"],
+    deckUrl: "/ea-sports-swot.pdf",
+    deckMeta: "23 slides · PDF",
+  },
 ];
 
 export const skillGroups = {

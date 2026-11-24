@@ -25,10 +25,10 @@ export function Organizations() {
       <div className="mx-auto max-w-6xl">
         <MotionSection>
           <SectionLabel>Organizations</SectionLabel>
-          <h2 className="chrome-text-static mt-5 font-display text-3xl italic leading-snug sm:text-4xl">
-            Campus &amp; National Communities
+          <h2 className="mt-5 font-display text-3xl leading-snug sm:text-4xl">
+            Campus and national organizations
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/50">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-600">
             The groups I build, consult, and invest with. Each card links to the
             organization&apos;s own site.
           </p>
@@ -56,7 +56,7 @@ export function Organizations() {
                     rel="noopener noreferrer"
                     className="glass-card flex h-full flex-col overflow-hidden rounded-lg"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.06] bg-chrome-deep">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-black/[0.08] bg-[#dfe3e8]">
                       {mbrlThumb ? (
                         <div className="absolute inset-0 flex items-center justify-center p-6 sm:p-8">
                           <div
@@ -72,7 +72,7 @@ export function Organizations() {
                           </div>
                         </div>
                       ) : orgThumb ? (
-                        <div className="absolute inset-0 flex items-center justify-center bg-white/[0.02] p-6 sm:p-10">
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/[0.03] p-6 sm:p-10">
                           <Image
                             src={src}
                             alt={`${org.name} logo`}
@@ -84,13 +84,13 @@ export function Organizations() {
                       ) : null}
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <h3 className="text-base font-semibold tracking-wide text-white">
+                      <h3 className="text-base font-semibold tracking-wide text-neutral-900">
                         {org.name}
                       </h3>
-                      <p className="mt-3 flex-1 text-sm leading-relaxed text-white/50">
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-600">
                         {org.description}
                       </p>
-                      <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/30 transition group-hover:text-white/60">
+                      <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400 transition group-hover:text-neutral-600">
                         Visit site →
                       </p>
                     </div>

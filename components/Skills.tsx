@@ -30,7 +30,7 @@ const groupLabels: Record<string, string> = {
 
 function Pill({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded border border-white/[0.08] bg-white/[0.02] px-2.5 py-1.5 text-xs text-white/50 transition-colors hover:border-white/20 hover:text-white">
+    <span className="rounded border border-black/[0.08] bg-black/[0.03] px-2.5 py-1.5 text-xs text-neutral-600 transition-colors hover:border-black/15 hover:text-neutral-900">
       {children}
     </span>
   );
@@ -41,12 +41,12 @@ function OrgChip({ name }: { name: string }) {
   if (!src) return <Pill>{name}</Pill>;
   const mbrl = isMbrlLogo(src);
   return (
-    <span className="inline-flex items-center gap-2 rounded border border-white/[0.08] bg-white/[0.02] px-2.5 py-1.5 transition-colors hover:border-white/20">
+    <span className="inline-flex items-center gap-2 rounded border border-black/[0.08] bg-black/[0.03] px-2.5 py-1.5 transition-colors hover:border-black/15">
       <span
         className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center overflow-hidden ${
           mbrl
             ? `${mbrlLogoTileClass()} p-0.5`
-            : "rounded ring-1 ring-white/10 bg-black/35"
+            : "rounded ring-1 ring-black/10 bg-white"
         }`}
       >
         <Image
@@ -61,7 +61,7 @@ function OrgChip({ name }: { name: string }) {
           }
         />
       </span>
-      <span className="text-xs text-white/50">{name}</span>
+      <span className="text-xs text-neutral-600">{name}</span>
     </span>
   );
 }
@@ -83,15 +83,15 @@ function BarRow({
         : "Proficient";
   return (
     <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
-      <span className="w-48 shrink-0 text-sm text-white/60">{name}</span>
+      <span className="w-48 shrink-0 text-sm text-neutral-600">{name}</span>
       <div className="flex flex-1 items-center gap-3">
-        <div className="h-1.5 flex-1 max-w-[200px] rounded-full bg-white/5">
+        <div className="h-1.5 flex-1 max-w-[200px] rounded-full bg-black/[0.03]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-white/30 to-white/60 transition-all"
+            className="h-full rounded-full bg-gradient-to-r from-black/30 to-black/60 transition-all"
             style={{ width: widthPct }}
           />
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-white/30">
+        <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
           {label}
         </span>
       </div>
@@ -108,10 +108,10 @@ export function Skills() {
       <div className="mx-auto max-w-6xl">
         <MotionSection>
           <SectionLabel>Skills</SectionLabel>
-          <h2 className="chrome-text-static mt-5 font-display text-3xl italic leading-snug sm:text-4xl">
-            Tools And How Often I Use Them
+          <h2 className="mt-5 font-display text-3xl leading-snug sm:text-4xl">
+            Tools and skills
           </h2>
-          <p className="mt-3 max-w-2xl text-sm text-white/50">
+          <p className="mt-3 max-w-2xl text-sm text-neutral-600">
             Grouped by how much I actually reach for them. Not everything here
             is equally central.
           </p>
@@ -121,7 +121,7 @@ export function Skills() {
           delay={0.06}
           className="glass-card mt-10 space-y-6 rounded-lg p-6"
         >
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
             Depth — Self-Assessed
           </p>
           <div className="space-y-4">
@@ -135,7 +135,7 @@ export function Skills() {
           {(Object.keys(skillGroups) as (keyof typeof skillGroups)[]).map(
             (key, i) => (
               <MotionSection key={key} delay={0.04 * i}>
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
                   {groupLabels[key]}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -149,7 +149,7 @@ export function Skills() {
         </div>
 
         <MotionSection delay={0.07} className="mt-10">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
             Certifications
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -163,7 +163,7 @@ export function Skills() {
         </MotionSection>
 
         <MotionSection delay={0.08} className="mt-10">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
             Organizations
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -174,7 +174,7 @@ export function Skills() {
         </MotionSection>
 
         <MotionSection delay={0.1} className="mt-10">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
             Human Languages
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -185,7 +185,7 @@ export function Skills() {
         </MotionSection>
 
         <MotionSection delay={0.12} className="mt-10">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
             Outside Work
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -196,7 +196,7 @@ export function Skills() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded border border-white/[0.08] bg-white/[0.02] px-2.5 py-1.5 text-xs text-white/50 underline-offset-2 transition hover:border-white/20 hover:text-white"
+                  className="rounded border border-black/[0.08] bg-black/[0.03] px-2.5 py-1.5 text-xs text-neutral-600 underline-offset-2 transition hover:border-black/15 hover:text-neutral-900"
                 >
                   {item.label}
                   {item.hint ? ` · ${item.hint}` : ""}

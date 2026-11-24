@@ -13,12 +13,12 @@ const config: Config = {
         background: "var(--background)",
         foreground: "var(--foreground)",
         accent: {
-          DEFAULT: "#a0a0a0",
+          DEFAULT: "#46607e",
           glow: "rgba(220, 220, 220, 0.25)",
           dim: "rgba(255, 255, 255, 0.08)",
         },
         chrome: {
-          void: "#000000",
+          void: "#e9ecf0",
           deep: "#050508",
           panel: "#0a0a0c",
           silver: "#d4d4d4",
@@ -30,8 +30,9 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-display)", "Georgia", "serif"],
         mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
       },
       keyframes: {
         "fade-in-up": {

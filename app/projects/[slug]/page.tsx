@@ -35,11 +35,11 @@ export default async function ProjectPage({ params }: Props) {
   const mbrlHero = isMbrlLogo(p.image);
 
   return (
-    <main className="min-h-dvh bg-chrome-void px-4 pb-24 pt-28 text-chrome-steel sm:px-6">
+    <main className="min-h-dvh bg-chrome-void px-4 pb-24 pt-28 text-neutral-700 sm:px-6">
       <article className="mx-auto max-w-3xl">
         <Link
           href="/#projects"
-          className="font-mono text-xs uppercase tracking-wider text-accent/70 transition hover:text-white"
+          className="font-mono text-xs uppercase tracking-wider text-accent/70 transition hover:text-neutral-900"
         >
           ← Back to projects
         </Link>
@@ -74,10 +74,10 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </div>
 
-        <h1 className="mt-8 text-3xl font-semibold tracking-wide text-white sm:text-4xl">
+        <h1 className="mt-8 text-3xl font-semibold tracking-wide text-neutral-900 sm:text-4xl">
           {p.title}
         </h1>
-        <p className="mt-2 text-lg text-chrome-silver">{p.tagline}</p>
+        <p className="mt-2 text-lg text-neutral-600">{p.tagline}</p>
 
         {(p.liveUrl || p.repo) && (
           <div className="mt-5 flex flex-wrap gap-3">
@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: Props) {
                 href={p.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded border border-accent/40 bg-accent/[0.12] px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent/20"
+                className="inline-flex items-center gap-2 rounded border border-accent/40 bg-accent/[0.12] px-4 py-2 text-sm font-semibold text-neutral-900 transition hover:bg-accent/20"
               >
                 View live demo →
               </a>
@@ -96,7 +96,7 @@ export default async function ProjectPage({ params }: Props) {
                 href={p.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded border border-accent/20 bg-accent/[0.06] px-4 py-2 text-sm font-semibold text-accent transition hover:border-accent/40 hover:text-white"
+                className="inline-flex items-center gap-2 rounded border border-accent/20 bg-accent/[0.06] px-4 py-2 text-sm font-semibold text-accent transition hover:border-accent/40 hover:text-neutral-900"
               >
                 View source on GitHub →
               </a>
@@ -126,7 +126,7 @@ export default async function ProjectPage({ params }: Props) {
             {p.stack.map((s) => (
               <li
                 key={s}
-                className="rounded border border-accent/10 bg-accent/[0.04] px-2.5 py-1 text-sm text-chrome-silver"
+                className="rounded border border-accent/10 bg-accent/[0.04] px-2.5 py-1 text-sm text-neutral-600"
               >
                 {s}
               </li>
@@ -155,7 +155,7 @@ export default async function ProjectPage({ params }: Props) {
         <p className="mt-12 text-center">
           <Link
             href="/#contact"
-            className="text-sm font-semibold text-accent hover:text-white"
+            className="text-sm font-semibold text-accent hover:text-neutral-900"
           >
             Discuss this project →
           </Link>

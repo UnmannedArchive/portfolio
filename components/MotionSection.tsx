@@ -3,10 +3,10 @@
 import { motion, type HTMLMotionProps } from "framer-motion";
 
 const fadeUp = {
-  initial: { opacity: 0, y: 28 },
+  initial: { opacity: 0, y: 8 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-60px", amount: 0.1 },
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+  transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
 };
 
 type MotionSectionProps = HTMLMotionProps<"div"> & {
