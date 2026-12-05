@@ -18,6 +18,31 @@ export function Catalogue({
   onVisit: (room: RoomId, exhibit?: string) => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  // Focus the catalogue on open, keep Tab inside it, hand focus back on close.
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    closeBtn.current?.focus({ preventScroll: true });
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !scroller.current) return;
+      const f = scroller.current.querySelectorAll<HTMLElement>("a[href], button");
+      if (!f.length) return;
+      const first = f[0];
+      const last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", trap);
+    return () => {
+      document.removeEventListener("keydown", trap);
+      opener?.focus?.({ preventScroll: true });
+    };
+  }, []);
   useEffect(() => {
     if (section === "top") return;
     scroller.current?.querySelector(`#cat-${section}`)?.scrollIntoView({ block: "start" });
@@ -42,6 +67,7 @@ export function Catalogue({
         <div className="sticky top-0 z-10 -mx-6 flex items-center justify-between bg-[inherit] px-6 py-3 sm:-mx-12 sm:px-12">
           <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#8a6420]">Catalogue</p>
           <button
+            ref={closeBtn}
             type="button"
             onClick={onClose}
             aria-label="Close the catalogue"

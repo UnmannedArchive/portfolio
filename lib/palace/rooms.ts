@@ -269,7 +269,7 @@ export const roomOrder: RoomId[] = [
 
 export function parseHash(hash: string): { room: RoomId; exhibit?: string } {
   const [r, e] = hash.replace(/^#/, "").split("/");
-  if (!r || !(r in rooms)) return { room: "courtyard" };
+  if (!r || !Object.prototype.hasOwnProperty.call(rooms, r)) return { room: "courtyard" };
   const room = r as RoomId;
   const exhibit = e && rooms[room].exhibits.some((x) => x.id === e) ? e : undefined;
   return { room, exhibit };

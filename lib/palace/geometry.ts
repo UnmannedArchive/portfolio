@@ -27,6 +27,7 @@ function solve(A: number[][], b: number[]): number[] {
  * (TL, TR, BR, BL), for an element with transform-origin 0 0.
  */
 export function quadToMatrix3d(w: number, h: number, q: Quad): string {
+  if (!(w > 0 && h > 0)) return "none";
   const src = [
     [0, 0],
     [w, 0],
@@ -45,6 +46,7 @@ export function quadToMatrix3d(w: number, h: number, q: Quad): string {
   const [a, bb, c, d, e, f, g, hh] = solve(A, b);
   // u = (a x + b y + c) / (g x + h y + 1)
   const m = [a, d, 0, g, bb, e, 0, hh, 0, 0, 1, 0, c, f, 0, 1];
+  if (!m.every(Number.isFinite)) return "none";
   return `matrix3d(${m.map((n) => +n.toFixed(10)).join(",")})`;
 }
 

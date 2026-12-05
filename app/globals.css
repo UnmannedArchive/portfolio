@@ -435,3 +435,4 @@ h2.font-display { background: linear-gradient(180deg, #2b3138 0%, #4d5763 55%, #
 @media (prefers-reduced-motion: reduce) {
   .palace-banner-sway, .palace-exit-ring { animation: none; }
 }
+.palace-plan-room:focus-visible rect { stroke: #fff; stroke-width: 1.6; }

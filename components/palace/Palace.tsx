@@ -13,7 +13,8 @@ import { Stage, type Leaving } from "./Stage";
 const LEAVE_MS = 560;
 
 function setUrl(hash: string, push: boolean) {
-  const url = hash || window.location.pathname;
+  // Keep any ?query (tracking links etc.); change only the hash.
+  const url = `${window.location.pathname}${window.location.search}${hash}`;
   if (push) window.history.pushState(null, "", url);
   else window.history.replaceState(null, "", url);
 }
@@ -25,6 +26,11 @@ export function Palace() {
   const [catalogue, setCatalogue] = useState<null | "top" | "contact" | "credits">(null);
   const [side, setSide] = useState<"right" | "bottom">("right");
   const busy = useRef(false);
+  const timers = useRef<number[]>([]);
+  const clearTimers = () => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+  };
 
   const room = rooms[roomId];
   const focus = focusId ? room.exhibits.find((e) => e.id === focusId) ?? null : null;
@@ -32,13 +38,20 @@ export function Palace() {
   // Deep links + browser back/forward.
   useEffect(() => {
     const sync = () => {
+      // Back/forward wins over any walk still in flight.
+      clearTimers();
+      busy.current = false;
+      setLeaving(null);
       const { room: r, exhibit } = parseHash(window.location.hash);
       setRoomId(r);
       setFocusId(exhibit ?? null);
     };
     sync();
     window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      clearTimers();
+    };
   }, []);
 
   useEffect(() => {
@@ -77,14 +90,28 @@ export function Palace() {
       }
       busy.current = true;
       setFocusId(null);
-      setLeaving(how ?? { at: { x: 50, y: 50 }, back: true });
-      window.setTimeout(() => {
-        setRoomId(to);
-        setLeaving(null);
-        setFocusId(exhibit ?? null);
-        setUrl(toHash(to, exhibit), true);
-        window.setTimeout(() => (busy.current = false), 250);
-      }, LEAVE_MS);
+      // Don't fade out until the next room's photo is ready (or 2.5 s pass), so a slow
+      // connection never shows an empty black room.
+      const img = new Image();
+      img.src = photos[to].src;
+      const ready = Promise.race([
+        img.decode().catch(() => undefined),
+        new Promise((r) => timers.current.push(window.setTimeout(r, 2500))),
+      ]);
+      const gen = timers.current;
+      ready.then(() => {
+        if (timers.current !== gen || !busy.current) return; // cancelled by back/forward
+        setLeaving(how ?? { at: { x: 50, y: 50 }, back: true });
+        timers.current.push(
+          window.setTimeout(() => {
+            setRoomId(to);
+            setLeaving(null);
+            setFocusId(exhibit ?? null);
+            setUrl(toHash(to, exhibit), true);
+            timers.current.push(window.setTimeout(() => (busy.current = false), 250));
+          }, LEAVE_MS),
+        );
+      });
     },
     [roomId],
   );
@@ -157,6 +184,7 @@ export function Palace() {
     <div className="palace fixed inset-0 overflow-hidden bg-[#0b0906] font-palace text-[#f6efe0]">
       <Stage
         key={roomId}
+        inert={!!catalogue}
         room={room}
         photo={photos[roomId]}
         focusId={focusId}
@@ -167,10 +195,20 @@ export function Palace() {
       />
 
       {/* Clicking the dimmed room steps back out of a close look. */}
-      {focus && <button type="button" aria-label="Step back" className="absolute inset-0 z-20 cursor-zoom-out" onClick={close} />}
+      {focus && (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden
+          className="absolute inset-0 z-20 cursor-zoom-out"
+          onClick={close}
+        />
+      )}
 
       {/* Header */}
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-40 flex items-start justify-between gap-4 bg-gradient-to-b from-black/55 to-transparent px-5 pb-10 pt-4 sm:px-8">
+      <header
+        inert={!!catalogue}
+        className="pointer-events-none absolute inset-x-0 top-0 z-40 flex items-start justify-between gap-4 bg-gradient-to-b from-black/55 to-transparent px-5 pb-10 pt-4 sm:px-8">
         <button
           type="button"
           onClick={() => go("courtyard")}
@@ -184,7 +222,7 @@ export function Palace() {
         </button>
         <nav className="pointer-events-auto flex items-center gap-1.5 font-sans text-[13px] font-medium">
           <HeaderButton onClick={() => setCatalogue("top")} icon={<BookOpen className="h-4 w-4" />} label="Catalogue" />
-          <a href={resume.href} target="_blank" rel="noreferrer" className="palace-pill">
+          <a href={resume.href} target="_blank" rel="noreferrer" aria-label="Résumé (PDF)" className="palace-pill">
             <FileText className="h-4 w-4" />
             <span className="hidden sm:inline">Résumé</span>
           </a>
@@ -203,7 +241,7 @@ export function Palace() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="pointer-events-none absolute inset-x-0 top-[13%] z-30 flex justify-center px-5"
           >
-            <div className="pointer-events-auto relative max-w-2xl px-6 py-6 text-center [text-shadow:0_2px_18px_rgba(0,0,0,.75)]">
+            <div className="relative max-w-2xl px-6 py-6 text-center [text-shadow:0_2px_18px_rgba(0,0,0,.75)]">
               <div
                 aria-hidden
                 className="absolute -inset-x-10 -inset-y-6 -z-10 rounded-[50%] bg-[radial-gradient(closest-side,rgba(6,10,24,.72),rgba(6,10,24,.45)_60%,transparent)] blur-md"
@@ -317,7 +355,21 @@ function FloorPlan({ current, onGo }: { current: RoomId; onGo: (id: RoomId) => v
           const r = PLAN[id];
           const on = id === current;
           return (
-            <g key={id} className="cursor-pointer" onClick={() => onGo(id)} role="button" aria-label={rooms[id].name}>
+            <g
+              key={id}
+              className="palace-plan-room cursor-pointer outline-none"
+              onClick={() => onGo(id)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onGo(id);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Go to ${rooms[id].name}`}
+              aria-current={on ? "location" : undefined}
+            >
               <title>{rooms[id].name}</title>
               <rect
                 x={r.x}

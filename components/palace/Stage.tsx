@@ -22,7 +22,9 @@ export function Stage({
   panelSide,
   onOpen,
   onExit,
+  inert,
 }: {
+  inert?: boolean;
   room: Room;
   photo: Photo;
   focusId: string | null;
@@ -95,13 +97,18 @@ export function Stage({
     };
   } else if (leaving && view.w) {
     if (leaving.back) {
-      const z = 0.9;
-      target = { x: view.w / 2 - z * (view.w / 2 - restX), y: view.h / 2 - z * (view.h / 2 - restY), scale: z, opacity: 0 };
+      // Stepping back: a plain fade (shrinking would uncover the edges).
+      target = { x: restX, y: restY, scale: 1, opacity: 0 };
     } else {
       const z = 1.8;
       const ex = (leaving.at.x / 100) * sw;
       const ey = (leaving.at.y / 100) * sh;
-      target = { x: view.w / 2 - z * ex, y: view.h * 0.55 - z * ey, scale: z, opacity: 0 };
+      target = {
+        x: Math.min(0, Math.max(view.w - sw * z, view.w / 2 - z * ex)),
+        y: Math.min(0, Math.max(view.h - sh * z, view.h * 0.55 - z * ey)),
+        scale: z,
+        opacity: 0,
+      };
     }
   }
 
@@ -150,6 +157,7 @@ export function Stage({
   return (
     <div
       ref={box}
+      inert={inert}
       className="absolute inset-0 touch-none select-none overflow-hidden bg-[#0b0906]"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -163,7 +171,13 @@ export function Stage({
           initial={
             reduce
               ? false
-              : { x: view.w / 2 - 0.94 * (view.w / 2 - restX), y: view.h / 2 - 0.94 * (view.h / 2 - restY), scale: 0.94, opacity: 0 }
+              : {
+                  // Arrive slightly zoomed in and settle; scale > 1 keeps the edges covered.
+                  x: Math.min(0, view.w / 2 - 1.06 * (view.w / 2 - restX)),
+                  y: Math.min(0, view.h / 2 - 1.06 * (view.h / 2 - restY)),
+                  scale: 1.06,
+                  opacity: 0,
+                }
           }
           animate={loaded ? target : { ...target, opacity: 0 }}
           transition={{

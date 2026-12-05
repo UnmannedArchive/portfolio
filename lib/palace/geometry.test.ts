@@ -39,6 +39,15 @@ describe("quadToMatrix3d", () => {
   });
 });
 
+describe("quadToMatrix3d guards", () => {
+  it("returns no transform instead of NaN for a collapsed quad or empty size", () => {
+    const dot: Quad = [{ x: 5, y: 5 }, { x: 5, y: 5 }, { x: 5, y: 5 }, { x: 5, y: 5 }];
+    expect(quadToMatrix3d(100, 50, dot)).toBe("none");
+    const q: Quad = [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 10 }, { x: 0, y: 10 }];
+    expect(quadToMatrix3d(0, 50, q)).toBe("none");
+  });
+});
+
 describe("coverSize", () => {
   it("covers a wide view with a square image", () => {
     expect(coverSize(1000, 500, 2000, 2000)).toEqual({ w: 1000, h: 1000 });

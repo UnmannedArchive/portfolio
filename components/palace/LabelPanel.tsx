@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useEffect, useRef } from "react";
 import type { Exhibit } from "@/lib/palace/rooms";
 
 export function LabelPanel({
@@ -19,6 +20,18 @@ export function LabelPanel({
   onClose: () => void;
   onStep: (d: 1 | -1) => void;
 }) {
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  const openId = exhibit?.id;
+  // Move keyboard focus into the label when a piece opens; give it back when it closes.
+  useEffect(() => {
+    if (!openId) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const t = window.setTimeout(() => closeBtn.current?.focus({ preventScroll: true }), 60);
+    return () => {
+      window.clearTimeout(t);
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+    };
+  }, [openId]);
   const from = side === "right" ? { x: 40, opacity: 0 } : side === "left" ? { x: -40, opacity: 0 } : { y: 60, opacity: 0 };
   return (
     <AnimatePresence>
@@ -67,6 +80,7 @@ export function LabelPanel({
                 </button>
               </div>
               <button
+                ref={closeBtn}
                 type="button"
                 onClick={onClose}
                 aria-label="Step back"

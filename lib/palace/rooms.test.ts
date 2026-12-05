@@ -51,10 +51,26 @@ describe("rooms", () => {
       }
   });
 
+  it("every quad is a real, non-collapsed shape", () => {
+    for (const e of exhibits) {
+      const q = e.quad;
+      let area = 0;
+      for (let i = 0; i < 4; i++) {
+        const a = q[i];
+        const b = q[(i + 1) % 4];
+        area += a.x * b.y - b.x * a.y;
+      }
+      expect(Math.abs(area) / 2, e.id).toBeGreaterThan(1);
+    }
+  });
+
   it("parses hashes, falling back to the courtyard", () => {
     expect(parseHash("#nope")).toEqual({ room: "courtyard" });
     expect(parseHash("")).toEqual({ room: "courtyard" });
     expect(parseHash("#apollon/reharvest")).toEqual({ room: "apollon", exhibit: "reharvest" });
     expect(parseHash("#apollon/nope")).toEqual({ room: "apollon" });
+    expect(parseHash("#constructor")).toEqual({ room: "courtyard" });
+    expect(parseHash("#constructor/signspeak")).toEqual({ room: "courtyard" });
+    expect(parseHash("#__proto__")).toEqual({ room: "courtyard" });
   });
 });
