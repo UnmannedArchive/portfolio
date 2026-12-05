@@ -123,18 +123,6 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
-    period: "September 2024 – Present",
-    role: "Co-founder",
-    org: "Lattice",
-    location: "Los Angeles, California",
-    summaryPlain:
-      "Lattice puts an AI layer on top of pharmaceutical patent and compound data so R&D teams can get from an idea to a defensible IP position faster. I split my time between the pitch, the business model, and the models themselves.",
-    bullets: [
-      "Co-founded Lattice, an AI-powered pharmaceutical patent analytics platform targeting a $14B IP intelligence market; led go-to-market strategy, financial modeling, and capital allocation as co-founder while pitching to VC judges and 200+ attendees, and took multiple rounds of interviews with Dorm Room Fund. Applied to Y Combinator F26.",
-      "Deployed LSTM and VLM architectures to embed ~3M chemical compounds as vectors for similarity search and generative chemistry; secured four biopharmaceutical design partners through enterprise outreach and built unit economics and revenue models to validate commercial viability.",
-    ],
-  },
-  {
     period: "December 2024 – Present",
     role: "AI Research Assistant",
     org: "USC Marshall Behavioral Lab",
@@ -144,6 +132,18 @@ export const experience: ExperienceItem[] = [
     bullets: [
       "Cleaned, transformed, and analyzed large-scale datasets (N > 1,000) using R, Python, and SPSS — multivariate regression, ANOVA, and predictive modeling for behavioral patterns — while evaluating LLM outputs on multi-turn reasoning tasks for RLHF to improve model accuracy on quantitative and finance-adjacent problems.",
       "Engineered a custom GPT-based LLM parser to automate extraction, variable classification, and summary generation, cutting manual analysis by 3+ hours on datasets exceeding 1,000 observations.",
+    ],
+  },
+  {
+    period: "September 2024 – Present",
+    role: "Co-founder",
+    org: "Lattice",
+    location: "Los Angeles, California",
+    summaryPlain:
+      "Lattice puts an AI layer on top of pharmaceutical patent and compound data so R&D teams can get from an idea to a defensible IP position faster. I split my time between the pitch, the business model, and the models themselves.",
+    bullets: [
+      "Co-founded Lattice, an AI-powered pharmaceutical patent analytics platform targeting a $14B IP intelligence market; led go-to-market strategy, financial modeling, and capital allocation as co-founder while pitching to VC judges and 200+ attendees, and took multiple rounds of interviews with Dorm Room Fund. Applied to Y Combinator F26.",
+      "Deployed LSTM and VLM architectures to embed ~3M chemical compounds as vectors for similarity search and generative chemistry; secured four biopharmaceutical design partners through enterprise outreach and built unit economics and revenue models to validate commercial viability.",
     ],
   },
   {
@@ -162,18 +162,6 @@ export const experience: ExperienceItem[] = [
 ];
 
 export const leadership: ExperienceItem[] = [
-  {
-    period: "August 2024 – Present",
-    role: "Technical Product Manager & Co-founder — Lattice",
-    org: "LavaLab USC",
-    location: "Los Angeles, California",
-    summaryPlain:
-      "LavaLab is where Lattice went from an idea to something we could demo. Weekly builds, a lot of blunt feedback, and a room of people who have raised real money before.",
-    bullets: [
-      "Accepted into LavaLab, USC’s product incubator (28 students per semester), whose alumni have raised significant VC funding; led cross-functional teams through a YC-style curriculum to build and pitch AI ventures to top firms.",
-      "Pitched Lattice’s full-stack AI infrastructure, including LLM/VLM model training, and the business model to a panel of venture capital firms and 200+ attendees, earning both LavaLab Best Product and Judges’ Choice.",
-    ],
-  },
   {
     period: "January 2024 – Present",
     role: "Co-President & Consultant",
@@ -196,6 +184,18 @@ export const leadership: ExperienceItem[] = [
     bullets: [
       "Engineered a proprietary Python quantitative trading system with ensemble ML (gradient boosting and LSTM) and NLP sentiment on earnings calls and news to generate alpha signals across equities and fixed income.",
       "Conducted cross-sector equity research (technology and healthcare) with DCF and comparable-company models in Python and Excel; applied factor-based portfolio construction and mean-variance optimization for recommendations to BlackGen’s investment committee.",
+    ],
+  },
+  {
+    period: "August 2024 – Present",
+    role: "Technical Product Manager & Co-founder — Lattice",
+    org: "LavaLab USC",
+    location: "Los Angeles, California",
+    summaryPlain:
+      "LavaLab is where Lattice went from an idea to something we could demo. Weekly builds, a lot of blunt feedback, and a room of people who have raised real money before.",
+    bullets: [
+      "Accepted into LavaLab, USC’s product incubator (28 students per semester), whose alumni have raised significant VC funding; led cross-functional teams through a YC-style curriculum to build and pitch AI ventures to top firms.",
+      "Pitched Lattice’s full-stack AI infrastructure, including LLM/VLM model training, and the business model to a panel of venture capital firms and 200+ attendees, earning both LavaLab Best Product and Judges’ Choice.",
     ],
   },
   {

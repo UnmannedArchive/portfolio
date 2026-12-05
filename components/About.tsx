@@ -34,11 +34,12 @@ export function About() {
                 engineering vocabulary without giving up the business side.
               </p>
               <p className="max-w-3xl">
-                Lattice is the project I care most about right now: helping R&amp;D
-                teams move faster on patents and compounds. The rest of my time
-                goes to the Marshall Behavioral Lab, where I test what LLMs can
-                and cannot be trusted with on research data, and BlackGen, where
-                a signal has to survive an investment committee before it counts.
+                Outside class I work at the Marshall Behavioral Lab, where I test
+                what LLMs can and cannot be trusted with on research data, and at
+                BlackGen, where a signal has to survive an investment committee
+                before it counts. Before that I supported a $3B+ book at Mariner,
+                and I co-founded Lattice, a patent analytics startup that won Best
+                Product at LavaLab.
               </p>
             </MotionSection>
           </div>

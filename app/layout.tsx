@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Joseph Solomon",
   description:
-    "USC Iovine and Young Academy (M.S. Integrated Design, Business and Technology) and Marshall (B.S. Business Administration). Co-founder of Lattice; roles at Mariner, Marshall Behavioral Lab, BlackGen, and 180 Degrees Consulting.",
+    "USC Iovine and Young Academy (M.S. Integrated Design, Business and Technology) and Marshall (B.S. Business Administration). Product strategy, market sizing and AI work across Mariner, Marshall Behavioral Lab, BlackGen and USC coursework.",
   alternates: {
     canonical: "/",
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "Joseph Solomon",
     title: "Joseph Solomon",
     description:
-      "Work across Lattice, Mariner, and Marshall Behavioral Lab: AI, finance, and product.",
+      "Product strategy, finance and AI work across Mariner, Marshall Behavioral Lab, BlackGen and USC coursework.",
   },
 };
 

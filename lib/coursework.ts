@@ -81,16 +81,6 @@ export const courses: Course[] = [
     name: "Introduction to the Global Fashion System",
     items: [
       {
-        title: "OVO \"Night Owl\" parka",
-        what: "A material innovation pitch for OVO: the Explore Parka rebuilt with aerogel insulation and no goose down, pitched as OVO x Canada Goose and launched on Drake's birthday. Twelve slides and a 30 second concept film.",
-        mine: "Solo. The concept, the research on Drake's style and OVO's collaborations, the deck and the film.",
-      },
-      {
-        title: "Brand studies: Virgil Abloh and OVO",
-        what: "Brand decks covering heritage, aesthetic, design philosophy, consumer and key products, first for Virgil Abloh's Off-White and then for OVO.",
-        mine: "Solo.",
-      },
-      {
         title: "Brunello Cucinelli PR brief",
         what: "An in-class exercise: brief a PR agency on a brand. I chose Brunello Cucinelli and kept the focus on the clothes, built around a $2,500 cashmere sweater.",
         mine: "Solo, presented in class.",
@@ -101,11 +91,6 @@ export const courses: Course[] = [
     code: "IDSN 579",
     name: "Social Media Incubator",
     items: [
-      {
-        title: "@billfromunicef content strategy",
-        what: "Reverse engineered a TikTok creator's breakout month. I logged all 161 August posts with exact views, the spoken hook of each one, and what it gave the viewer, then turned the patterns into a strategy deck and a Hell Week posting plan for him.",
-        mine: "The full post grid and both decks.",
-      },
       {
         title: "Educational shorts",
         what: "Talking head videos written in the class's seven part structure (hook, ask, prove, shock, explain, reframe, empower). So far: Leicester City's 5000 to 1 title and the Battle of Adwa.",

@@ -37,10 +37,10 @@ export function Hero() {
           </h1>
 
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-neutral-600">
-            Co-founder of <span className="text-neutral-900">Lattice</span>, an
-            AI patent analytics platform for pharma. At USC I&apos;m finishing a
-            B.S. in Business Administration at Marshall and an M.S. in Integrated
-            Design, Business and Technology at the Iovine and Young Academy.
+            I&apos;m finishing a B.S. in Business Administration at USC Marshall
+            and an M.S. in Integrated Design, Business and Technology at the
+            Iovine and Young Academy. My work is product strategy, market sizing
+            and AI tools, in class, in research and on the job.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">

@@ -21,9 +21,8 @@ export function Contact() {
             Get in touch
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-600">
-            Collaborations, introductions, or conversations related to Lattice,
-            Mariner, Marshall Behavioral Lab, BlackGen, and 180 Degrees
-            Consulting.
+            Internships, full time roles, collaborations, or a conversation
+            about any of the work on this page.
           </p>
         </MotionSection>
 
