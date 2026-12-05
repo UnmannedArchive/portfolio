@@ -32,6 +32,7 @@ const config: Config = {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
         serif: ["var(--font-display)", "Georgia", "serif"],
         mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        palace: ["var(--font-palace)", "Georgia", "serif"],
         display: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
       },
       keyframes: {

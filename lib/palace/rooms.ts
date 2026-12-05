@@ -34,6 +34,8 @@ export type Exhibit = {
   mine?: string;
   image?: string;
   links: ExhibitLink[];
+  /** True width/height of the piece when the wall is seen at a steep angle. */
+  aspect?: number;
   /** Accent colour for typographic posters when there is no image. */
   tone: string;
   /** Project slugs and coursework titles this exhibit stands for (used by tests). */
@@ -91,7 +93,14 @@ function coursework(code: string, title: string, mount: Mount, quad: Quad, tone:
   };
 }
 
-function project(slugId: string, mount: Mount, quad: Quad, tone: string, alsoCourse?: string): Exhibit {
+/** Live screenshots of the apps (the case-study SVGs read as black at gallery size). */
+const projectArt: Record<string, string> = {
+  "jarvis-life-os": "/palace/work/jarvis.jpg",
+  signspeak: "/palace/work/signspeak.jpg",
+  clearread: "/palace/work/clearread.jpg",
+};
+
+function project(slugId: string, mount: Mount, quad: Quad, tone: string, aspect: number, alsoCourse?: string): Exhibit {
   const p = projects.find((x) => x.slug === slugId);
   if (!p) throw new Error(`Unknown project ${slugId}`);
   const d = projectDetails[slugId];
@@ -106,9 +115,10 @@ function project(slugId: string, mount: Mount, quad: Quad, tone: string, alsoCou
     context: p.tags.join(" · "),
     what: p.description,
     mine: d?.role,
-    image: p.image,
+    image: projectArt[slugId] ?? p.image,
     links,
     tone,
+    aspect,
     sources: [`project:${slugId}`, ...(alsoCourse ? [`course:${alsoCourse}`] : [])],
   };
 }
@@ -141,9 +151,9 @@ export const rooms: Record<RoomId, Room> = {
     name: "Cour Carrée",
     caption: "The entrance. Choose a wing.",
     exits: [
-      { to: "grande-galerie", at: { x: 13, y: 74 }, dir: "left" },
+      { to: "grande-galerie", at: { x: 22, y: 76 }, dir: "left" },
       { to: "victory", at: { x: 50, y: 60 }, dir: "forward" },
-      { to: "marly", at: { x: 87, y: 74 }, dir: "right" },
+      { to: "marly", at: { x: 78, y: 76 }, dir: "right" },
     ],
     exhibits: [],
   },
@@ -153,12 +163,12 @@ export const rooms: Record<RoomId, Room> = {
     name: "Grande Galerie",
     caption: "Software I designed and built",
     back: "courtyard",
-    exits: [{ to: "caryatides", at: { x: 51, y: 82 }, dir: "forward" }],
+    exits: [{ to: "caryatides", at: { x: 51, y: 72 }, dir: "forward" }],
     exhibits: [
-      project("jarvis-life-os", "canvas", q(5.6, 38.2, 15.8, 46.6, 14.5, 64.8, 2.3, 61.3), "#7a5c2e"),
-      project("signspeak", "canvas", q(18.8, 49.5, 24.3, 54.9, 23.2, 68.6, 17.1, 66.6), "#2e4a7a"),
-      project("clearread", "canvas", q(74.4, 54.6, 79.4, 52.6, 83.0, 90.2, 75.3, 86.6), "#3d6b4f"),
-      project("entering-the-forest-2", "canvas", q(82.9, 51.4, 98.3, 36.6, 99.0, 92.0, 86.3, 89.4), "#1f5a5a", "Entering the Forest"),
+      project("jarvis-life-os", "canvas", q(5.6, 38.2, 15.8, 46.6, 14.5, 64.8, 2.3, 61.3), "#7a5c2e", 1.3),
+      project("signspeak", "canvas", q(18.8, 49.5, 24.3, 54.9, 23.2, 68.6, 17.1, 66.6), "#2e4a7a", 0.8),
+      project("clearread", "canvas", q(74.4, 54.6, 79.4, 52.6, 83.0, 90.2, 75.3, 86.6), "#3d6b4f", 0.72),
+      project("entering-the-forest-2", "canvas", q(82.9, 51.4, 98.3, 36.6, 99.0, 92.0, 86.3, 89.4), "#1f5a5a", 0.8, "Entering the Forest"),
     ],
   },
 
@@ -167,7 +177,7 @@ export const rooms: Record<RoomId, Room> = {
     name: "Salle des Caryatides",
     caption: "IDSN 540 · Processes and Perspectives",
     back: "grande-galerie",
-    exits: [{ to: "victory", at: { x: 50, y: 88 }, dir: "forward" }],
+    exits: [{ to: "victory", at: { x: 50, y: 82 }, dir: "forward" }],
     exhibits: [
       coursework("IDSN 540", "Rebuilding Theranos", "easel", rect(16, 48, 15, 19), "#8a2e2e"),
       coursework("IDSN 540", "AI and personalization", "easel", rect(56.5, 49, 13, 17), "#4a3a7a"),
@@ -181,8 +191,8 @@ export const rooms: Record<RoomId, Room> = {
     caption: "Where I've worked",
     back: "courtyard",
     exits: [
-      { to: "apollon", at: { x: 22, y: 90 }, dir: "left" },
-      { to: "napoleon", at: { x: 78, y: 90 }, dir: "right" },
+      { to: "apollon", at: { x: 22, y: 82 }, dir: "left" },
+      { to: "napoleon", at: { x: 78, y: 82 }, dir: "right" },
     ],
     exhibits: [
       job("Mariner", "frame", rect(24, 18, 14, 21), "#2e4a6a", { showRole: true }),
@@ -200,7 +210,7 @@ export const rooms: Record<RoomId, Room> = {
     name: "Galerie d'Apollon",
     caption: "IDSN 599 · Product Management",
     back: "victory",
-    exits: [{ to: "napoleon", at: { x: 50, y: 90 }, dir: "forward" }],
+    exits: [{ to: "napoleon", at: { x: 50, y: 83 }, dir: "forward" }],
     exhibits: [
       coursework("IDSN 599", "ReHarvest", "canvas", q(13.9, 55.3, 18.2, 56.4, 18.2, 76.2, 13.9, 76.9), "#3d6b2e"),
       coursework("IDSN 599", "Netflix pricing strategy", "canvas", q(83.0, 55.4, 87.4, 54.6, 87.4, 77.2, 83.0, 76.4), "#8a1e1e"),
@@ -213,7 +223,7 @@ export const rooms: Record<RoomId, Room> = {
     name: "Napoleon III Apartments",
     caption: "PRIN 520 and IDSN 581: products and luxury",
     back: "apollon",
-    exits: [{ to: "marly", at: { x: 62, y: 93 }, dir: "forward" }],
+    exits: [{ to: "marly", at: { x: 57, y: 84 }, dir: "forward" }],
     exhibits: [
       coursework("PRIN 520", "SoundForm Drift", "canvas", q(68.2, 55.6, 77.6, 55.4, 77.6, 73.3, 68.2, 73.4), "#1e3a5a"),
       coursework("IDSN 581", "Brunello Cucinelli PR brief", "easel", rect(19, 62, 11, 15), "#6a5a3e"),
@@ -225,7 +235,7 @@ export const rooms: Record<RoomId, Room> = {
     name: "Cour Marly",
     caption: "Strategy and media",
     back: "napoleon",
-    exits: [{ to: "courtyard", at: { x: 41, y: 84 }, dir: "forward" }],
+    exits: [{ to: "courtyard", at: { x: 38, y: 72 }, dir: "forward" }],
     exhibits: [
       {
         id: "ea-swot",

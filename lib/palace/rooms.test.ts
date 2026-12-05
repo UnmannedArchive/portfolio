@@ -21,7 +21,10 @@ describe("rooms", () => {
     while (stack.length) {
       const r = rooms[stack.pop()!];
       for (const n of [...r.exits.map((e) => e.to), ...(r.back ? [r.back] : [])])
-        if (!seen.has(n)) (seen.add(n), stack.push(n));
+        if (!seen.has(n)) {
+          seen.add(n);
+          stack.push(n);
+        }
     }
     expect([...seen].sort()).toEqual([...roomOrder].sort());
   });
