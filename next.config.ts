@@ -15,9 +15,14 @@ const isProduction = process.env.VERCEL_ENV === "production";
 
 const nextConfig: NextConfig = {
   async redirects() {
-    if (!isProduction) return [];
+    const moved = [
+      { source: "/projects/entering-the-forest-2", destination: "/projects/classport", permanent: true },
+      { source: "/projects/reharvest", destination: "/reharvest", permanent: true },
+    ];
+    if (!isProduction) return moved;
 
     return [
+      ...moved,
       {
         source: "/:path*",
         has: [{ type: "host", value: ".*\\.vercel\\.app" }],

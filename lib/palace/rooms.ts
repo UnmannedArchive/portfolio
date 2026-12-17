@@ -168,7 +168,7 @@ export const rooms: Record<RoomId, Room> = {
       project("jarvis-life-os", "canvas", q(5.6, 38.2, 15.8, 46.6, 14.5, 64.8, 2.3, 61.3), "#7a5c2e", 1.3),
       project("signspeak", "canvas", q(18.8, 49.5, 24.3, 54.9, 23.2, 68.6, 17.1, 66.6), "#2e4a7a", 0.8),
       project("clearread", "canvas", q(74.4, 54.6, 79.4, 52.6, 83.0, 90.2, 75.3, 86.6), "#3d6b4f", 0.72),
-      project("entering-the-forest-2", "canvas", q(82.9, 51.4, 98.3, 36.6, 99.0, 92.0, 86.3, 89.4), "#1f5a5a", 0.8, "Entering the Forest"),
+      project("entering-the-forest-2", "canvas", q(82.9, 51.4, 98.3, 36.6, 99.0, 92.0, 86.3, 89.4), "#1f5a5a", 0.8, "Classport"),
     ],
   },
 

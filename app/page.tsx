@@ -1,5 +1,5 @@
-import { Palace } from "@/components/palace/Palace";
+import { PosterHome } from "@/components/poster/PosterHome";
 
 export default function Home() {
-  return <Palace />;
+  return <PosterHome />;
 }

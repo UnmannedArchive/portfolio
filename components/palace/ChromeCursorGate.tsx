@@ -3,7 +3,8 @@
 import { usePathname } from "next/navigation";
 import { ChromeCursor } from "@/components/ChromeCursor";
 
-/** The silver cursor belongs to the case-study pages; the palace uses the normal pointer. */
+/** The silver cursor belongs to the case-study pages; the poster pages use the normal pointer. */
 export function ChromeCursorGate() {
-  return usePathname() === "/" ? null : <ChromeCursor />;
+  const path = usePathname();
+  return path === "/" || path === "/about" ? null : <ChromeCursor />;
 }

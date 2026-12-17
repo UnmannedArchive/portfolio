@@ -16,10 +16,6 @@ html {
   --accent-glow: rgba(220, 220, 220, 0.25);
 }
 
-body {
-  color: #e5e5e5;
-  background: var(--background);
-}
 
 ::-webkit-scrollbar {
   width: 5px;
