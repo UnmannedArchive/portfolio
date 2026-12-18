@@ -319,6 +319,88 @@ export const work: Work[] = [
     ],
   },
   {
+    slug: "lattice",
+    href: "/projects/lattice",
+    name: "Lattice",
+    line: "Lets a chemist check if a chemical is already patented",
+    intro:
+      "Before a company can sell a new chemical, patent attorneys check that nobody already owns it. That check is called freedom to operate, and it can take weeks of billed hours. Lattice let chemists run the first pass themselves, then suggested similar compounds nobody had claimed. I was the product manager on a team of four at LavaLab, USC’s startup incubator.",
+    facts: [
+      { label: "My part", value: "Product manager: what we built and in what order, the pitch, pricing, market sizing and how we would find customers" },
+      { label: "Team", value: "Evan Adami and Shruti Natala (developers), Bodie Currier (designer) and me" },
+      { label: "When", value: "2024 to 2025, LavaLab at USC" },
+      { label: "Result", value: "LavaLab Best Product and Judges’ Choice" },
+    ],
+    links: [],
+    blocks: [
+      {
+        type: "figures",
+        title: "What one patent check costs today",
+        body: ["These are the numbers we pitched. Some companies run this check several times a year, once for every chemical they want to sell."],
+        figures: [
+          { value: "$500", label: "an hour for a chemical patent attorney" },
+          { value: "50 to 100", label: "hours of their time per check" },
+          { value: "$50K+", label: "for one check, spread over weeks" },
+        ],
+      },
+      {
+        type: "decisions",
+        title: "Four decisions I can walk you through",
+        items: [
+          {
+            title: "Search what the patent implies, not just what it shows",
+            body: "Chemical patents are written to be hard to search. One drawing can cover hundreds of compounds, with blanks like “R1 is alkyl or aryl.” Existing tools find patents with a similar drawing, but they can’t tell you whether your exact compound is inside one. Lattice turns the drawing into chemical code and checks whether your version falls inside the claim.",
+            images: [{ src: "/work/lattice-search.jpg", alt: "Lattice patent search for C104-12 Glycol Dibenzoate: a 94% confidence ring and a list of similar patented compounds", w: 2000, h: 1299, caption: "Patent search for the demo compound" }],
+            tone: "plain",
+          },
+          {
+            title: "Always say how sure it is",
+            body: "A chemist who trusts a wrong answer can lose a year of work. So every result carries a confidence score, and a low score tells you to do a manual search or call a patent expert before you go further.",
+          },
+          {
+            title: "If it’s taken, show what isn’t",
+            body: "“Yes, it’s patented” is a dead end. Lattice also suggests compounds with a similar structure, each with its own score, so the answer comes with somewhere to go next.",
+            images: [{ src: "/work/lattice-genchem.jpg", alt: "Lattice generative chemistry screen: a grid of similar structures, each with a confidence score and an Explore button", w: 2000, h: 1299, caption: "Similar structures to explore instead" }],
+            tone: "plain",
+          },
+          {
+            title: "Help chemists, don’t replace attorneys",
+            body: "Investors asked if Lattice replaces patent lawyers. It doesn’t, and saying so made the pitch stronger. Chemists use it early and often, so by the time they pay for a formal review they already know where they stand. We also promised not to store anyone’s unreleased formulas after a search ends.",
+            images: [{ src: "/work/lattice-compare.jpg", alt: "Comparison chart: Lattice against Patsnap, Chemaxon and SciFinder on four features", w: 1800, h: 996, caption: "How we compared ourselves to Patsnap, Chemaxon and SciFinder" }],
+            tone: "plain",
+          },
+        ],
+      },
+      {
+        type: "figures",
+        title: "The business behind it",
+        body: ["I sized the market from the top down and priced by team size, so a small lab and a large firm could both start."],
+        figures: [
+          { value: "$30B", label: "US chemistry synthesis and IP market" },
+          { value: "$3B", label: "spent on freedom to operate checks each year" },
+          { value: "$1B", label: "our target: small and medium companies" },
+          { value: "$500 to $3,500", label: "a month, across three plans" },
+        ],
+      },
+      {
+        type: "text",
+        title: "Where it got to",
+        body: [
+          "We interviewed 20 chemists and signed four design partners, including Nitto and CureScience. At LavaLab’s demo day we pitched to a panel of venture investors and about 200 people, and Lattice won both Best Product and Judges’ Choice. We also went through several rounds of interviews with Dorm Room Fund.",
+        ],
+      },
+      {
+        type: "credits",
+        title: "About the 3D model",
+        body: ["It’s ethylene glycol dibenzoate, the compound in our demo, and the similar compounds Lattice listed for it. Atoms and bonds are placed from real molecular geometry."],
+      },
+    ],
+  },
+];
+
+/** Smaller projects. They get a page, but not a spot on the turntable. */
+export const alsoBuilt: Work[] = [
+  {
     slug: "reharvest",
     href: "/reharvest",
     name: "ReHarvest",
@@ -334,10 +416,6 @@ export const work: Work[] = [
     links: [],
     blocks: [],
   },
-];
-
-/** Smaller projects. They get a page, but not a spot on the turntable. */
-export const alsoBuilt: Work[] = [
   {
     slug: "clearread",
     href: "/projects/clearread",

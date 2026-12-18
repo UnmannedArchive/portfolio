@@ -1,91 +1,171 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import signs from "@/lib/stage/signs.json";
+import { buildHand } from "./HandMesh";
+import { makeHandMaterial } from "./HandMaterial";
+import { BONE_COUNT, CONNECTIONS, LANDMARK_BONE } from "./HandRig";
+import { BONE_INVERSES, type Pose, copyPose, fitDepth, lowest, mixPose, newPose, pose, solve } from "./HandPose";
 
 /**
- * The hand SignSpeak actually sees: 21 tracked points, no pixels. The motion is
- * the real tracked clip for each sign from the project's training data.
+ * A sculpted porcelain hand signing with the real tracked motion from SignSpeak's training clips,
+ * with what the model actually sees drawn over it: the 21 MediaPipe landmarks as glowing dots and
+ * the lines between them, riding on the back of the hand (dimmer where the hand hides them).
  */
 
 export type SignName = keyof typeof signs;
 export const SIGN_NAMES = Object.keys(signs) as SignName[];
 
-const BONES: [number, number][] = [
-  [0, 1], [1, 2], [2, 3], [3, 4],
-  [0, 5], [5, 6], [6, 7], [7, 8],
-  [5, 9], [9, 10], [10, 11], [11, 12],
-  [9, 13], [13, 14], [14, 15], [15, 16],
-  [13, 17], [17, 18], [18, 19], [19, 20],
-  [0, 17], [0, 9], [0, 13],
-];
-const TIPS = new Set([4, 8, 12, 16, 20]);
 const FPS = 11;
 const HOLD = 0.9; // seconds to rest on the last frame before it loops
+const SCALE = 1.2;
+/** Lowest point of every clip (the bottom of the forearm cut), in parent units. */
+const BOTTOM = -1.34;
+const DOT = 0.024;
+const LINE = 0.0055;
 
-const up = new THREE.Vector3(0, 1, 0);
+const GLOW = new THREE.Color("#3dff9e").multiplyScalar(2.4);
+const GHOST = new THREE.Color("#2fe08a");
+const WIRE = new THREE.Color("#22c77a").multiplyScalar(0.9);
+
+/** Every clip solved to poses once, each lifted so its lowest moment sits at y = 0. */
+let clips: Record<string, Pose[]> | null = null;
+function getClips() {
+  if (clips) return clips;
+  clips = {};
+  const pts = new Float32Array(63);
+  for (const name of SIGN_NAMES) {
+    const depth = fitDepth(signs[name]);
+    const poses = signs[name].map((f) => {
+      for (let i = 0; i < 63; i++) pts[i] = i % 3 === 2 ? f[i] * depth : f[i];
+      return solve(pts, newPose());
+    });
+    const low = Math.min(...poses.map(lowest));
+    poses.forEach((p) => (p.wrist.y -= low));
+    clips[name] = poses;
+  }
+  return clips;
+}
+
+const Y = new THREE.Vector3(0, 1, 0);
 
 export function Hand({ sign = "yes", paused = false }: { sign?: SignName; paused?: boolean }) {
-  const joints = useRef<(THREE.Mesh | null)[]>([]);
-  const bones = useRef<(THREE.Mesh | null)[]>([]);
-  const frames = useMemo(
-    () => signs[sign].map((f) => Array.from({ length: 21 }, (_, i) => new THREE.Vector3(f[i * 3], f[i * 3 + 1], f[i * 3 + 2]))),
-    [sign],
+  const rig = useMemo(() => {
+    const { geometry, dots } = buildHand();
+    const material = makeHandMaterial();
+    const mesh = new THREE.SkinnedMesh(geometry, material);
+    const bones = Array.from({ length: BONE_COUNT }, () => {
+      const b = new THREE.Bone();
+      b.matrixAutoUpdate = false;
+      return b;
+    });
+    mesh.add(...bones);
+    const skeleton = new THREE.Skeleton(bones, BONE_INVERSES.map((m) => m.clone()));
+    mesh.bind(skeleton, new THREE.Matrix4());
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.frustumCulled = false; // the pose moves the hand well outside its rest bounds
+    return { mesh, bones, skeleton, material, dots };
+  }, []);
+  useEffect(() => () => {
+    rig.material.dispose();
+    rig.skeleton.dispose();
+  }, [rig]);
+
+  const dots = useRef<THREE.InstancedMesh>(null);
+  const dotsHidden = useRef<THREE.InstancedMesh>(null);
+  const lines = useRef<THREE.InstancedMesh>(null);
+  const linesHidden = useRef<THREE.InstancedMesh>(null);
+
+  const w = useMemo(
+    () => ({
+      cur: newPose(),
+      tgt: newPose(),
+      bones: Array.from({ length: BONE_COUNT }, () => new THREE.Matrix4()),
+      skin: Array.from({ length: BONE_COUNT }, () => new THREE.Matrix4()),
+      at: Array.from({ length: 21 }, () => new THREE.Vector3()),
+      m: new THREE.Matrix4(),
+      d: new THREE.Vector3(),
+      mid: new THREE.Vector3(),
+      q: new THREE.Quaternion(),
+      s: new THREE.Vector3(),
+      clock: 0,
+      ready: false,
+      last: sign,
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
   );
-  const now = useMemo(() => Array.from({ length: 21 }, () => new THREE.Vector3()), []);
-  const ready = useRef(false);
-  const clock = useRef(0);
-  const last = useRef(sign);
-  const tmp = useMemo(() => ({ a: new THREE.Vector3(), d: new THREE.Vector3() }), []);
 
   useFrame((_, dt) => {
     const step = Math.min(dt, 0.05);
-    if (last.current !== sign) {
-      last.current = sign;
-      clock.current = 0;
+    if (w.last !== sign) {
+      w.last = sign;
+      w.clock = 0;
     }
-    if (!paused) clock.current += step;
+    if (!paused) w.clock += step;
+    const frames = getClips()[sign];
     const len = frames.length;
     const loop = (len - 1) / FPS + HOLD;
-    const t = paused ? len * 0.45 : Math.min((clock.current % loop) * FPS, len - 1);
+    const t = paused ? len * 0.45 : Math.min((w.clock % loop) * FPS, len - 1);
     const i = Math.floor(t);
-    const k = t - i;
-    const A = frames[i];
-    const B = frames[Math.min(i + 1, len - 1)];
+    mixPose(frames[i], frames[Math.min(i + 1, len - 1)], t - i, w.tgt);
     // Ease toward the target so switching signs or looping glides instead of jumping.
-    const follow = ready.current ? 1 - Math.exp(-step * 16) : 1;
-    ready.current = true;
-    for (let j = 0; j < 21; j++) {
-      now[j].lerp(tmp.a.lerpVectors(A[j], B[j], k), follow);
-      joints.current[j]?.position.copy(now[j]);
+    if (w.ready) mixPose(w.cur, w.tgt, 1 - Math.exp(-step * 14), w.cur);
+    else copyPose(w.tgt, w.cur);
+    w.ready = true;
+
+    pose(w.cur, w.bones, w.skin);
+    for (let b = 0; b < BONE_COUNT; b++) {
+      rig.bones[b].matrix.copy(w.bones[b]);
+      rig.bones[b].matrixWorldNeedsUpdate = true;
     }
-    BONES.forEach(([a, b], n) => {
-      const m = bones.current[n];
-      if (!m) return;
-      tmp.d.subVectors(now[b], now[a]);
-      const length = Math.max(tmp.d.length(), 1e-4);
-      m.position.addVectors(now[a], now[b]).multiplyScalar(0.5);
-      m.quaternion.setFromUnitVectors(up, tmp.d.divideScalar(length));
-      m.scale.set(1, length, 1);
-    });
+
+    const D = dots.current, DH = dotsHidden.current, L = lines.current, LH = linesHidden.current;
+    if (!D || !DH || !L || !LH) return;
+    for (let j = 0; j < 21; j++) {
+      w.at[j].copy(rig.dots[j]).applyMatrix4(w.skin[LANDMARK_BONE[j]]);
+      w.m.makeTranslation(w.at[j]);
+      D.setMatrixAt(j, w.m);
+      DH.setMatrixAt(j, w.m);
+    }
+    for (let n = 0; n < CONNECTIONS.length; n++) {
+      const [a, b] = CONNECTIONS[n];
+      w.d.subVectors(w.at[b], w.at[a]);
+      const l = w.d.length();
+      w.mid.addVectors(w.at[a], w.at[b]).multiplyScalar(0.5);
+      w.q.setFromUnitVectors(Y, w.d.divideScalar(Math.max(l, 1e-5)));
+      w.m.compose(w.mid, w.q, w.s.set(1, Math.max(l - DOT * 1.6, 1e-4), 1));
+      L.setMatrixAt(n, w.m);
+      LH.setMatrixAt(n, w.m);
+    }
+    D.instanceMatrix.needsUpdate = DH.instanceMatrix.needsUpdate = true;
+    L.instanceMatrix.needsUpdate = LH.instanceMatrix.needsUpdate = true;
   });
 
   return (
-    <group position={[-0.1, -1.15, 0]} scale={1.45}>
-      {BONES.map(([a, b], n) => (
-        <mesh key={`${a}-${b}`} ref={(o) => void (bones.current[n] = o)} castShadow>
-          <cylinderGeometry args={[n < 20 ? 0.055 : 0.045, n < 20 ? 0.06 : 0.05, 1, 20]} />
-          <meshPhysicalMaterial color="#f4f5f2" roughness={0.35} clearcoat={0.6} clearcoatRoughness={0.3} />
-        </mesh>
-      ))}
-      {Array.from({ length: 21 }, (_, j) => (
-        <mesh key={j} ref={(o) => void (joints.current[j] = o)} castShadow>
-          <sphereGeometry args={[j === 0 ? 0.135 : TIPS.has(j) ? 0.105 : 0.088, 28, 20]} />
-          <meshPhysicalMaterial color="#2a4bdc" roughness={0.25} clearcoat={1} clearcoatRoughness={0.15} />
-        </mesh>
-      ))}
+    <group position={[-0.05, BOTTOM, 0]} scale={SCALE}>
+      <primitive object={rig.mesh} />
+      <instancedMesh ref={dots} args={[undefined, undefined, 21]} frustumCulled={false}>
+        <sphereGeometry args={[DOT, 16, 12]} />
+        <meshBasicMaterial color={GLOW} toneMapped={false} />
+      </instancedMesh>
+      <instancedMesh ref={lines} args={[undefined, undefined, CONNECTIONS.length]} frustumCulled={false}>
+        <cylinderGeometry args={[LINE, LINE, 1, 8, 1, true]} />
+        <meshBasicMaterial color={WIRE} toneMapped={false} />
+      </instancedMesh>
+      {/* The same overlay where the hand hides it, faint, so all 21 points read from any side. Off when
+          paused (side positions on the home table) so it never shows through a neighbouring model. */}
+      <instancedMesh ref={dotsHidden} args={[undefined, undefined, 21]} frustumCulled={false} visible={!paused}>
+        <sphereGeometry args={[DOT, 12, 8]} />
+        <meshBasicMaterial color={GHOST} toneMapped={false} transparent opacity={0.26} depthWrite={false} depthFunc={THREE.GreaterDepth} />
+      </instancedMesh>
+      <instancedMesh ref={linesHidden} args={[undefined, undefined, CONNECTIONS.length]} frustumCulled={false} visible={!paused}>
+        <cylinderGeometry args={[LINE, LINE, 1, 6, 1, true]} />
+        <meshBasicMaterial color={WIRE} toneMapped={false} transparent opacity={0.16} depthWrite={false} depthFunc={THREE.GreaterDepth} />
+      </instancedMesh>
     </group>
   );
 }

@@ -5,11 +5,12 @@ import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "
 import * as THREE from "three";
 import { annulus } from "./geometry";
 import { Guard } from "./Guard";
+import { Effects } from "./Effects";
 import { Studio } from "./Studio";
 import { useReducedMotion } from "./useReducedMotion";
-import { Crate } from "./models/Crate";
 import { Drift } from "./models/Drift";
 import { Hand } from "./models/Hand";
+import { Molecule } from "./models/Molecule";
 import { FEEDOM_TILES, Phone } from "./models/Phone";
 import { Portal } from "./models/Portal";
 
@@ -40,7 +41,7 @@ const ITEMS: Item[] = [
   { id: "classport", scale: 0.74, bottom: -1.5, yaw: -0.28, hit: [2.6, 3.3, 1.6] },
   { id: "signspeak", scale: 0.8, bottom: -1.4, yaw: 0.25, hit: [2.4, 3.1, 1.4] },
   { id: "feedom", scale: 0.74, bottom: -1.7, yaw: -0.42, hit: [1.9, 3.6, 1.2] },
-  { id: "reharvest", scale: 0.78, bottom: -0.75, yaw: 0.5, hit: [2.8, 2.2, 2.0] },
+  { id: "lattice", scale: 0.8, bottom: -1.5, yaw: 0.3, hit: [3.2, 3.2, 2.0] },
 ];
 
 function Model({ id, front }: { id: string; front: boolean }) {
@@ -54,7 +55,7 @@ function Model({ id, front }: { id: string; front: boolean }) {
     case "feedom":
       return <Phone screens={FEEDOM_SCREENS} lifts={FEEDOM_TILES} lifted={front ? 0.75 : 0} />;
     default:
-      return <Crate />;
+      return <Molecule still={!front} />;
   }
 }
 
@@ -267,13 +268,14 @@ export default function Turntable({
           dpr={[1, 1.75]}
           frameloop={visible ? "always" : "never"}
           camera={{ position: [0, 0, CAMERA_Z], fov: 26 }}
-          gl={{ antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping }}
+          gl={{ antialias: false, alpha: true, toneMapping: THREE.NeutralToneMapping }}
           aria-hidden="true"
           style={{ touchAction: "pan-y" }}
         >
           <Suspense fallback={null}>
             <Studio />
             <Scene controlRef={controlRef} active={active} onActive={onActive} onPick={onPick} onReady={onReady} reduced={reduced} />
+            <Effects />
           </Suspense>
         </Canvas>
       </Guard>

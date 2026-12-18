@@ -5,6 +5,7 @@ import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "
 import * as THREE from "three";
 import { annulus } from "./geometry";
 import { Guard } from "./Guard";
+import { Effects } from "./Effects";
 import { Studio } from "./Studio";
 import { useReducedMotion } from "./useReducedMotion";
 
@@ -166,7 +167,7 @@ export default function Viewer({
           dpr={[1, 2]}
           frameloop={visible ? "always" : "never"}
           camera={{ position: [0, 0, 14], fov: 26 }}
-          gl={{ antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping }}
+          gl={{ antialias: false, alpha: true, toneMapping: THREE.NeutralToneMapping }}
           style={{ pointerEvents: "none" }}
         >
           <Suspense fallback={null}>
@@ -174,6 +175,7 @@ export default function Viewer({
             <Rig gripRef={grip} yaw={yaw} bottom={bottom} scale={scale} onFloor={onFloor} reduced={reduced}>
               {children}
             </Rig>
+            <Effects />
           </Suspense>
         </Canvas>
       </Guard>

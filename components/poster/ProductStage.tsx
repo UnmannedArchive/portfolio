@@ -11,7 +11,7 @@ const Drift = dynamic(() => import("@/components/stage/models/Drift").then((m) =
 const Portal = dynamic(() => import("@/components/stage/models/Portal").then((m) => m.Portal), { ssr: false });
 const Hand = dynamic(() => import("@/components/stage/models/Hand").then((m) => m.Hand), { ssr: false });
 const FeedomPhone = dynamic(() => import("@/components/stage/models/FeedomPhone"), { ssr: false });
-const Crate = dynamic(() => import("@/components/stage/models/Crate").then((m) => m.Crate), { ssr: false });
+const Molecule = dynamic(() => import("@/components/stage/models/Molecule").then((m) => m.Molecule), { ssr: false });
 
 const SIGNS: SignName[] = ["yes", "no", "who", "drink", "hot", "now", "white", "wrong"];
 const FINISHES: { id: DriftFinish; name: string; color: string }[] = [
@@ -117,19 +117,42 @@ function FeedomStage() {
   );
 }
 
-function CrateStage() {
-  const [grown, setGrown] = useState(false);
+const COMPOUNDS = ["Ethylene", "Propylene", "Diethylene", "Neopentyl"];
+
+function LatticeStage() {
+  const [variant, setVariant] = useState(0);
+  const [checking, setChecking] = useState(0);
+  const [checked, setChecked] = useState(false);
+  const check = () => {
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / 2200);
+      setChecking(t);
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        setChecking(0);
+        setChecked(true);
+      }
+    };
+    requestAnimationFrame(step);
+  };
   return (
     <>
       <div className={s.viewer}>
-        <Viewer label="3D produce crate" yaw={0.5} bottom={-0.75} scale={1.16}>
-          <Crate grown={grown ? 1 : 0} />
+        <Viewer label={`3D model of ${COMPOUNDS[variant].toLowerCase()} glycol dibenzoate`} yaw={0.3} bottom={-1.5} scale={1.0}>
+          <Molecule variant={variant} checking={checking} />
         </Viewer>
       </div>
       <div className={s.controls}>
-        <button type="button" className={s.action} onClick={() => setGrown(!grown)}>
-          {grown ? "Fill it with produce" : "Compost it"}
+        <button type="button" className={s.action} onClick={check} disabled={checking > 0}>
+          {checked ? "Check again" : "Check patents"}
         </button>
+        <Choice
+          label="Glycol dibenzoate compound"
+          options={COMPOUNDS.map((name, id) => ({ id, name }))}
+          value={variant}
+          onChange={setVariant}
+        />
       </div>
     </>
   );
@@ -140,7 +163,7 @@ const STAGES: Record<string, () => React.JSX.Element> = {
   classport: ClassportStage,
   signspeak: SignStage,
   feedom: FeedomStage,
-  reharvest: CrateStage,
+  lattice: LatticeStage,
 };
 
 export function ProductStage({ slug }: { slug: string }) {

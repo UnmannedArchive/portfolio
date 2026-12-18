@@ -10,20 +10,20 @@ import { POSTER_INK } from "./theme";
 import s from "./site.module.css";
 
 const PHONES: Record<string, string[]> = {
-  drift: ["drift-tonight", "drift-night", "drift-sleep"],
+  drift: ["drift-tonight", "drift-night"],
   feedom: ["feedom-home", "feedom-preview", "feedom-active"],
 };
 const PHOTO: Record<string, string> = {
   classport: "/work/classport-portal.jpg",
   signspeak: "/work/signspeak-card.jpg",
-  reharvest: "/reharvest/hero.jpg",
+  lattice: "/work/lattice-search.jpg",
 };
 const ROLE: Record<string, string> = {
   drift: "Product strategy and the iPhone app, team of four",
   classport: "Designed and built solo",
   signspeak: "Designed and built solo",
   feedom: "Visual design and the iPhone app, team of five",
-  reharvest: "Market and financial model, team of five",
+  lattice: "Product manager, team of four",
 };
 
 function Card({ slug, area }: { slug: string; area: string }) {
@@ -33,6 +33,9 @@ function Card({ slug, area }: { slug: string; area: string }) {
       <div className={s.cardArt} data-slug={slug}>
         {PHONES[slug] ? (
           <div className={s.phones}>
+            {slug === "drift" ? (
+              <Image src="/work/drift-earpiece.webp" alt="" width={859} height={1400} sizes="(max-width: 760px) 30vw, 16vw" className={s.device} />
+            ) : null}
             {PHONES[slug].map((p) => (
               <Image key={p} src={`/work/${p}.jpg`} alt="" width={720} height={1565} sizes="(max-width: 760px) 34vw, 18vw" />
             ))}
@@ -79,7 +82,7 @@ export function PosterHome() {
             <Card slug="classport" area="narrow" />
             <Card slug="signspeak" area="narrow" />
             <Card slug="feedom" area="wide" />
-            <Card slug="reharvest" area="full" />
+            <Card slug="lattice" area="full" />
           </div>
         </section>
 
@@ -97,6 +100,9 @@ export function PosterHome() {
               </li>
             ))}
           </ul>
+          <Link href="/archive" className={s.alsoMore}>
+            See everything I’ve built
+          </Link>
         </section>
       </main>
       <SiteFooter />

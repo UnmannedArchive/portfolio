@@ -1,183 +1,253 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
-import { sweepTube } from "../geometry";
+import { useReducedMotion } from "../useReducedMotion";
+import { getCave, getRockTextures, POOL, RX, RY, WATER_Y } from "./PortalCave";
+import { PortalPlant } from "./PortalPlant";
+import {
+  filmFrag,
+  haloFrag,
+  haloVert,
+  pointsFrag,
+  pointsVert,
+  rimFrag,
+  rimVert,
+  rockFrag,
+  rockVert,
+  threadFrag,
+  threadVert,
+  waterFrag,
+  waterVert,
+} from "./PortalShaders";
 
 /**
- * Classport's portal: you look through an oval doorway into the cave. The cave
- * is a real recess with the app's own capture at the back and glow-worm threads
- * hanging at different depths, so it shifts as you move. `open` 0 shuts it.
+ * Classport's portal: an oval of light hanging in a classroom, and through it the
+ * Waitomo glow-worm cave. The cave is real geometry several metres deep (wet
+ * limestone, stalactites, a still pool, hundreds of glow worms on beaded silk), but
+ * it is only drawn where you see it through the doorway, so from the side the portal
+ * is a thin bright edge and from behind it is a dark film. `open` 0 shrinks it away;
+ * the potted plant stays. Lowest point y = -1.5 (saucer foot); top of the glow ~1.8.
  */
 
-const RX = 1.02;
-const RY = 1.42;
-const DEPTH = 0.72;
+const GLOW = new THREE.Color(0.3, 0.82, 1.0);
+const CENTER_Y = 0.12;
+/** Premultiplied "over": the corona tints whatever is behind it (page, plant, cave) toward cyan. */
+const GLOW_OVER = {
+  blending: THREE.CustomBlending,
+  blendEquation: THREE.AddEquation,
+  blendSrc: THREE.OneFactor,
+  blendDst: THREE.OneMinusSrcAlphaFactor,
+  blendSrcAlpha: THREE.OneFactor,
+  blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
+} as const;
 
-function seeded(seed: number) {
-  let s = seed;
-  return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+/** Ring of quads straddling the doorway's edge: aWA = (signed distance from the edge, angle). */
+function haloGeometry(inner: number, outer: number) {
+  const A = 256;
+  const W = 14;
+  const pos: number[] = [];
+  const wa: number[] = [];
+  const idx: number[] = [];
+  for (let i = 0; i <= A; i++) {
+    const a = (i / A) * Math.PI * 2;
+    const nx = Math.cos(a) * RY;
+    const ny = Math.sin(a) * RX;
+    const nl = Math.hypot(nx, ny);
+    for (let j = 0; j <= W; j++) {
+      const t = j / W;
+      const w = inner + (outer - inner) * (t < 0.5 ? Math.pow(t * 2, 1.6) * 0.5 : 0.5 + Math.pow((t - 0.5) * 2, 1.6) * 0.5) * 1;
+      pos.push(Math.cos(a) * RX + (nx / nl) * w, Math.sin(a) * RY + (ny / nl) * w, 0);
+      wa.push(w, a);
+    }
+  }
+  for (let i = 0; i < A; i++)
+    for (let j = 0; j < W; j++) {
+      const a = i * (W + 1) + j;
+      const b = a + W + 1;
+      idx.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("aWA", new THREE.Float32BufferAttribute(wa, 2));
+  g.setIndex(idx);
+  return g;
 }
 
-function ellipseShape(k = 1) {
+function ellipseShape() {
   const s = new THREE.Shape();
-  s.absellipse(0, 0, RX * k, RY * k, 0, Math.PI * 2, false, 0);
+  s.absellipse(0, 0, RX, RY, 0, Math.PI * 2, false, 0);
   return s;
 }
 
-export function Portal({ open = 1 }: { open?: number }) {
-  const base = useTexture("/work/classport-up.jpg");
-  const map = useMemo(() => {
-    const t = base.clone();
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.needsUpdate = true;
-    return t;
-  }, [base]);
+function billboards(pos: Float32Array, data: Float32Array, mat: THREE.Material) {
+  const g = new THREE.InstancedBufferGeometry();
+  const q = new THREE.PlaneGeometry(2, 2);
+  g.index = q.index;
+  g.setAttribute("position", q.attributes.position);
+  g.setAttribute("iPos", new THREE.InstancedBufferAttribute(pos, 3));
+  g.setAttribute("iData", new THREE.InstancedBufferAttribute(data, 4));
+  g.instanceCount = pos.length / 3;
+  const m = new THREE.Mesh(g, mat);
+  m.frustumCulled = false;
+  return m;
+}
 
-  const g = useMemo(() => {
-    const back = new THREE.ShapeGeometry(ellipseShape(1), 72);
-    const p = back.attributes.position;
-    const uv = back.attributes.uv;
-    const aspect = 1600 / 900;
-    for (let i = 0; i < p.count; i++) {
-      const v = p.getY(i) / (RY * 2) + 0.5;
-      const u = 0.5 + p.getX(i) / (RY * 2 * aspect);
-      uv.setXY(i, u, v);
-    }
-    const rim = new THREE.EllipseCurve(0, 0, RX, RY, 0, Math.PI * 2).getPoints(120);
-    const wall = new THREE.BufferGeometry();
-    const pos: number[] = [];
-    const idx: number[] = [];
-    rim.forEach((v) => pos.push(v.x, v.y, 0, v.x, v.y, -DEPTH));
-    for (let i = 0; i < rim.length - 1; i++) {
-      const a = i * 2;
-      idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
-    }
-    wall.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    wall.setIndex(idx);
-    wall.computeVertexNormals();
-
-    const rimCurve = new THREE.CatmullRomCurve3(
-      rim.slice(0, -1).map((v) => new THREE.Vector3(v.x, v.y, 0)),
-      true,
-    );
-    const r = seeded(11);
-    const threads: { x: number; z: number; top: number; len: number; phase: number }[] = [];
-    for (let i = 0; i < 26; i++) {
-      const x = (r() * 2 - 1) * RX * 0.8;
-      const top = RY * Math.sqrt(1 - (x / RX) ** 2) * 0.93;
-      threads.push({ x, z: -0.1 - r() * (DEPTH - 0.2), top, len: 0.35 + r() * 1.0, phase: r() * 6.28 });
-    }
-    const beads: { x: number; y: number; z: number; s: number }[] = [];
-    threads.forEach((t) => {
-      for (let d = 0; d < t.len; d += 0.075) beads.push({ x: t.x, y: t.top - d, z: t.z, s: 0.6 + r() * 0.6 });
-    });
-    const leaf = new THREE.PlaneGeometry(0.2, 0.62, 8, 14);
-    const lp = leaf.attributes.position;
-    for (let i = 0; i < lp.count; i++) {
-      const v = THREE.MathUtils.clamp(lp.getY(i) / 0.62 + 0.5, 0, 1);
-      const w = Math.sin(Math.PI * Math.pow(v, 0.75)) * 1.15;
-      const x = lp.getX(i) * w;
-      lp.setXYZ(i, x, v * 0.62, Math.abs(x) * 0.5 - v * v * 0.28);
-    }
-    leaf.computeVertexNormals();
-    return {
-      back,
-      wall,
-      hull: new THREE.ShapeGeometry(ellipseShape(1.02), 72),
-      rim: new THREE.TubeGeometry(rimCurve, 160, 0.05, 16, true),
-      halo: new THREE.TubeGeometry(rimCurve, 160, 0.085, 16, true),
-      threads,
-      beads,
-      leaf,
-      pot: new THREE.LatheGeometry(
-        [
-          [0, 0], [0.2, 0], [0.22, 0.02], [0.3, 0.36], [0.35, 0.36], [0.36, 0.38], [0.36, 0.47], [0.34, 0.48], [0.29, 0.48], [0.27, 0.4], [0, 0.4],
-        ].map(([x, y]) => new THREE.Vector2(x, y)),
-        48,
-      ),
-      stem: sweepTube(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.02, 0.12, 0), new THREE.Vector3(0, 0.25, 0)]), () => 0.02, {
-        segments: 12,
-        sides: 8,
-      }),
-    };
-  }, []);
-
-  const beads = useMemo(() => {
-    const m = new THREE.InstancedMesh(
-      new THREE.SphereGeometry(0.011, 8, 6),
-      new THREE.MeshBasicMaterial({ color: "#a9ecff", toneMapped: false }),
-      g.beads.length,
-    );
-    const t = new THREE.Matrix4();
-    g.beads.forEach((b, i) => m.setMatrixAt(i, t.makeScale(b.s, b.s, b.s).setPosition(b.x, b.y, b.z)));
-    m.frustumCulled = false;
+function build() {
+  const cave = getCave();
+  const rock = getRockTextures();
+  const U = {
+    uCam: { value: new THREE.Vector3(0, 0, 10) },
+    uMVP: { value: new THREE.Matrix4() },
+    uRad: { value: new THREE.Vector2(RX, RY) },
+    uTime: { value: 0 },
+    uPx: { value: 500 },
+    uLight: { value: 1 },
+    uWaterY: { value: WATER_Y },
+    uPool: { value: new THREE.Vector4(POOL.x, POOL.z, POOL.rx, POOL.rz) },
+  };
+  const mats: THREE.Material[] = [];
+  const shader = (o: THREE.ShaderMaterialParameters) => {
+    const m = new THREE.ShaderMaterial(o);
+    mats.push(m);
     return m;
-  }, [g]);
+  };
+  const glowMat = (defs: Record<string, string>, color: THREE.Color) =>
+    shader({
+      vertexShader: pointsVert,
+      fragmentShader: pointsFrag,
+      defines: defs,
+      uniforms: { ...U, uColor: { value: color } },
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      toneMapped: false,
+    });
 
-  const door = useRef<THREE.Group>(null);
-  const worms = useRef<(THREE.Mesh | null)[]>([]);
-  const amount = useRef(open);
-  useFrame((state, dt) => {
-    amount.current = THREE.MathUtils.damp(amount.current, open, 4.5, Math.min(dt, 0.05));
-    const o = Math.max(amount.current, 0.001);
-    door.current?.scale.set(o, o, o);
-    if (door.current) door.current.visible = o > 0.01;
-    const t = state.clock.elapsedTime;
-    worms.current.forEach((w, i) => w?.scale.setScalar(0.8 + 0.35 * Math.sin(t * 1.4 + g.threads[i].phase)));
+  const rockMat = shader({
+    vertexShader: rockVert,
+    fragmentShader: rockFrag,
+    uniforms: { ...U, uNrm: { value: rock.normal }, uDat: { value: rock.data } },
+    side: THREE.DoubleSide,
   });
+  const shell = new THREE.Mesh(cave.shell, rockMat);
+  const forms = new THREE.Mesh(cave.formations, rockMat);
+  const water = new THREE.Mesh(
+    cave.water,
+    shader({ vertexShader: waterVert, fragmentShader: waterFrag, uniforms: U, transparent: true, depthWrite: true }),
+  );
+  water.renderOrder = 1;
+  const threads = new THREE.LineSegments(
+    cave.lines,
+    shader({
+      vertexShader: threadVert,
+      fragmentShader: threadFrag,
+      uniforms: { ...U, uColor: { value: new THREE.Color(0.6, 0.85, 1.0) } },
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      toneMapped: false,
+    }),
+  );
+  threads.frustumCulled = false;
+  threads.renderOrder = 2;
+  const refl = billboards(cave.worms, cave.wormData, glowMat({ REFLECT: "", ASPECT: "2.6", MINPX: "3.0" }, GLOW));
+  refl.renderOrder = 2;
+  const drops = billboards(cave.drops, cave.dropData, glowMat({ DROP: "", ASPECT: "1.45", MINPX: "1.1" }, new THREE.Color(0.6, 0.86, 1.0)));
+  drops.renderOrder = 3;
+  const worms = billboards(cave.worms, cave.wormData, glowMat({ WORM: "", ASPECT: "1.0", MINPX: "5.0" }, GLOW));
+  worms.renderOrder = 4;
+
+  const caveGroup = new THREE.Group();
+  const v2 = new THREE.Vector2();
+  const inv = new THREE.Matrix4();
+  // Keep the cave's view of the camera current for whichever of its parts draws first this frame.
+  const sync = (renderer: THREE.WebGLRenderer, _s: THREE.Scene, camera: THREE.Camera) => {
+    const m = caveGroup.matrixWorld;
+    U.uMVP.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(m);
+    inv.copy(m).invert();
+    U.uCam.value.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(inv);
+    const rt = renderer.getRenderTarget();
+    const h = rt ? rt.height : renderer.getDrawingBufferSize(v2).y;
+    U.uPx.value = (camera.projectionMatrix.elements[5] * h) / 2;
+  };
+  [shell, forms, water, threads, refl, drops, worms].forEach((o) => {
+    o.onBeforeRender = sync;
+    caveGroup.add(o);
+  });
+
+  // The doorway: a glowing edge, a corona of drifting light, and a dark film seen from behind.
+  const R = { uTime: U.uTime, uBoost: { value: 1 }, uR: { value: new THREE.Vector2(RX, RY) }, uColor: { value: GLOW } };
+  const curve = new THREE.EllipseCurve(0, 0, RX, RY, 0, Math.PI * 2);
+  const path = new THREE.CatmullRomCurve3(
+    curve.getPoints(240).slice(0, -1).map((p) => new THREE.Vector3(p.x, p.y, 0)),
+    true,
+  );
+  const rim = new THREE.Mesh(
+    new THREE.TubeGeometry(path, 360, 0.021, 12, true),
+    shader({ vertexShader: rimVert, fragmentShader: rimFrag, uniforms: R, toneMapped: false }),
+  );
+  rim.renderOrder = 5;
+  const halo = new THREE.Mesh(
+    haloGeometry(-0.2, 0.31),
+    shader({
+      vertexShader: haloVert,
+      fragmentShader: haloFrag,
+      uniforms: R,
+      transparent: true,
+      depthWrite: false,
+      ...GLOW_OVER,
+      side: THREE.DoubleSide,
+      toneMapped: false,
+    }),
+  );
+  halo.renderOrder = 6;
+  const film = new THREE.Mesh(
+    new THREE.ShapeGeometry(ellipseShape(), 120),
+    shader({ vertexShader: rimVert, fragmentShader: filmFrag, uniforms: R, side: THREE.BackSide, toneMapped: false }),
+  );
+  const doorGroup = new THREE.Group();
+  doorGroup.add(film, rim, halo);
+
+  const dispose = () => {
+    mats.forEach((m) => m.dispose());
+    [rim, halo, film].forEach((o) => o.geometry.dispose());
+    [refl, drops, worms].forEach((o) => o.geometry.dispose());
+  };
+  let amount = -1;
+  let clock = 0;
+  /** Per frame: ease toward `open`, size the doorway, and run the cave's clock. */
+  const tick = (dt: number, open: number, still: boolean) => {
+    const step = Math.min(dt, 0.05);
+    amount = amount < 0 ? open : THREE.MathUtils.damp(amount, open, 4.2, step);
+    const o = amount < 0.001 ? 0 : amount;
+    caveGroup.visible = doorGroup.visible = o > 0.01;
+    // eased size, with a flare of light while it opens or closes
+    const s = Math.max(1 - Math.pow(1 - o, 2.2), 0.0001);
+    doorGroup.scale.setScalar(s);
+    U.uRad.value.set(RX * s, RY * s);
+    R.uBoost.value = 1 + 2.2 * Math.sin(Math.PI * Math.min(o, 1)) * Math.abs(open - amount);
+    U.uLight.value = 0.4 + 0.6 * o;
+    if (!still) clock += step;
+    U.uTime.value = clock;
+  };
+  return { caveGroup, doorGroup, tick, dispose };
+}
+
+export function Portal({ open = 1 }: { open?: number }) {
+  const reduced = useReducedMotion();
+  const p = useMemo(() => build(), []);
+  useEffect(() => p.dispose, [p]);
+  useFrame((_, dt) => p.tick(dt, open, reduced));
 
   return (
     <group>
-      <group ref={door} position={[0, 0.12, 0]}>
-        <mesh geometry={g.back} position={[0, 0, -DEPTH]}>
-          <meshBasicMaterial map={map} toneMapped={false} color="#dfe9f2" />
-        </mesh>
-        <mesh geometry={g.wall}>
-          <meshStandardMaterial color="#141b22" roughness={0.95} side={THREE.DoubleSide} envMapIntensity={0.25} />
-        </mesh>
-        <mesh geometry={g.hull} position={[0, 0, -DEPTH - 0.01]} rotation={[0, Math.PI, 0]} castShadow>
-          <meshStandardMaterial color="#12161b" roughness={0.7} />
-        </mesh>
-        <primitive object={beads} />
-        {g.threads.map((t, i) => (
-          <mesh key={i} ref={(o) => void (worms.current[i] = o)} position={[t.x, t.top - t.len, t.z]}>
-            <sphereGeometry args={[0.026, 12, 10]} />
-            <meshBasicMaterial color="#7fe6ff" toneMapped={false} />
-          </mesh>
-        ))}
-        <mesh geometry={g.rim} castShadow>
-          <meshBasicMaterial color="#a6f0ff" toneMapped={false} />
-        </mesh>
-        <mesh geometry={g.halo}>
-          <meshBasicMaterial color="#5fd6f2" transparent opacity={0.28} depthWrite={false} toneMapped={false} />
-        </mesh>
+      <group position={[0, CENTER_Y, 0]}>
+        <primitive object={p.caveGroup} />
+        <primitive object={p.doorGroup} />
       </group>
-
-      {/* the classroom plant the portal grows from */}
-      <group position={[0.72, -1.5, 0.55]} scale={0.95}>
-        <mesh geometry={g.pot} castShadow>
-          <meshStandardMaterial color="#8a3f22" roughness={0.85} side={THREE.DoubleSide} />
-        </mesh>
-        <mesh position={[0, 0.41, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[0.275, 32]} />
-          <meshStandardMaterial color="#2b1a12" roughness={1} />
-        </mesh>
-        <group position={[0, 0.4, 0]}>
-          <mesh geometry={g.stem}>
-            <meshStandardMaterial color="#3d7a4b" />
-          </mesh>
-          {Array.from({ length: 8 }, (_, i) => (
-            <group key={i} rotation={[0, (i / 8) * Math.PI * 2 + (i % 2) * 0.3, 0]}>
-              <mesh geometry={g.leaf} rotation={[0.5 + (i % 3) * 0.2, 0, 0]} scale={0.85 + (i % 3) * 0.16} castShadow>
-                <meshStandardMaterial color={i % 2 ? "#2f7d4f" : "#3d9460"} roughness={0.5} side={THREE.DoubleSide} />
-              </mesh>
-            </group>
-          ))}
-        </group>
-      </group>
+      <PortalPlant position={[0.72, -1.5, 0.55]} scale={0.95} />
     </group>
   );
 }

@@ -9,7 +9,7 @@ import { display } from "./fonts";
 import { POSTER_INK } from "./theme";
 import s from "./site.module.css";
 
-const ON_STAGE = new Set(["drift", "classport", "signspeak", "feedom", "reharvest"]);
+const ON_STAGE = new Set(["drift", "classport", "signspeak", "feedom", "lattice"]);
 
 /** Shared frame for every project: poster hero, facts, body, next project. */
 export function CaseShell({ work: w, children }: { work: Work; children: ReactNode }) {

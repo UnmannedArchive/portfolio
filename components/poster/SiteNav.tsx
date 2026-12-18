@@ -25,6 +25,9 @@ export function SiteNav() {
         <Link href="/about" aria-current={path === "/about" ? "page" : undefined}>
           About
         </Link>
+        <Link href="/archive" aria-current={path === "/archive" ? "page" : undefined}>
+          Archive
+        </Link>
         <a href={resume.href}>Resume</a>
         <a href={`mailto:${contact.email.toLowerCase()}`}>Email</a>
       </nav>
